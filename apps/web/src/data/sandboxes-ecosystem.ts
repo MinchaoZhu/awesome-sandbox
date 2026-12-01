@@ -20302,6 +20302,634 @@ asyncio.run(main())`,
     updatedAt: "2026-11-27",
   },
   {
+    id: "guplet",
+    slug: "guplet",
+    name: "Guplet",
+    description:
+      "Kubernetes-native Linux microVMs, called gups, created from a REST API, Python and TypeScript SDKs, a CLI or a hosted MCP server: each gup has its own kernel, disk and network, managed team secrets stay outside the guest as placeholders and an egress gateway injects them only on HTTPS requests to approved hosts, and the lifecycle covers pause with memory, snapshots, restore, resize and a Pro warm pool.",
+    logo: "G",
+    logoBg: "#0A1128",
+    logoTextColor: "#38BDF8",
+    website: "https://guplet.com",
+    documentation: "https://console.guplet.com/docs",
+    productType: "commercial_saas",
+    categories: ["AI Agent Sandbox", "MicroVM", "Code Execution"],
+    runtime: {
+      firecracker: null,
+      docker: false,
+      gvisor: false,
+      other: [
+        "Every gup is one Linux microVM with its own kernel, disk and network; the API catalogue reports containers: false, and a container create answers 501",
+        "MicroVMs run on Kubernetes nodes: the docs list locations with kinds container and microvm, and an Enterprise option runs the same platform on compatible infrastructure",
+        "Managed secrets never enter the guest: the environment holds a placeholder such as guplet.secret.gh.ph, and a proxy outside the VM swaps in the real value only on approved hosts and placement, signing AWS SigV4 where declared",
+        "The egress allowlist limits a gup to named hosts on ports 80 and 443 plus DNS; an unlisted host, a direct IP or a placeholder sent elsewhere is refused and counted in the egress audit",
+      ],
+    },
+    deployment: {
+      cloud: true,
+      selfHosted: false,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: true,
+      snapshot: true,
+      fork: false,
+      gpu: null,
+      desktop: true,
+      mobile: false,
+      browser: null,
+      egressControl: true,
+      autoSleep: true,
+      api: true,
+      sdk: true,
+      cli: true,
+      mcp: true,
+      webhook: null,
+    },
+    lifecycle: {
+      idleBilling: "idle_free",
+      pauseRetains: "memory",
+      resumeTime:
+        "Pause freezes the gup, keeps memory and disk and stops compute billing at pause.frozenAt; resume continues where it paused. Snapshot with includeMemory restores a running program state, and a template's recorded golden image starts later gups of that template and size in about 2 s instead of 7 to 9 s",
+      sessionLimit:
+        "Every gup has a ttl lease (ttlSeconds, extendable with keepalive); when it ends the gup is paused and later deleted. A running gup is also paused after idleTimeoutSeconds (15 minutes by default) without use, and wake-on-use resumes it when autoResume is on",
+    },
+    sdkLanguages: ["TypeScript", "Python"],
+    pricing: {
+      model: ["Pay as you go", "Subscription", "Enterprise"],
+      freeTier: false,
+      pricingUrl: "https://guplet.com/#competitive-pricing",
+      verifiedAt: "2026-12-01",
+      costSummary:
+        "The website and API reference list Developer at no monthly fee with prepaid credits (packs of $1, $10, $25, $50 and $100) and Pro at $20 per team per month including $20 of compute, which expires each billing period; extra use draws on prepaid credits. Compute is billed per second while a gup runs: memory at $0.002 per GiB-hour and CPU at $0.0045 per vCPU-hour against a floor of one vCPU per listed vCPU, so the listed sizes run at $0.013 an hour (2 vCPU / 2 GiB) to $0.068 (8 vCPU / 16 GiB), with burst vCPUs billed at $0.022 to $0.034. Paused gups, retained disks, snapshots and Fast Spawn warm slots are currently free or billed at the waiting-gup base rate, and Enterprise comes by agreement. The account is in beta, so a new team waits for activation, and Guplet publishes no contract page for the free-tier terms.",
+      billingUnit:
+        "per second while a gup runs (vCPU-hour plus GiB-hour), with optional Pro subscription",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "A workstation gup boots in 7 to 9 s from disk, a template's golden image in about 2 s, and Fast Spawn (Pro) from a pre-started warm slot in well under a second, with cold fallback when no slot is free",
+      maxVcpu:
+        "Catalogue sizes run 2, 2, 4, 4 and 8 vCPU (small, medium, medium-4, large, extra large); custom vcpu, memoryMiB and diskGiB are accepted within server limits, and a running gup can resize vCPUs up or down without a restart",
+      maxRam:
+        "Catalogue sizes give 2, 4, 4, 8 and 16 GiB; custom memory within server limits, and memory and disk can only grow on resize",
+      storageLimit:
+        "The catalogue's small size ships a 20 GiB disk, custom diskGiB is accepted within server limits, a stopped gup keeps its disk, and retained disks are currently free",
+      networkIsolation:
+        "Each gup is a microVM with its own kernel and network stack. Outbound traffic can be limited to named hosts on ports 80 and 443 with DNS only for lookups; direct IP addresses are blocked and an unlisted host is refused. Managed secrets are placeholders inside the guest, and the proxy outside the VM injects the real credential only on approved hosts and placements. Admission is a team API key sent as a bearer token; the API has no CORS policy, so browsers cannot call it. Guplet publishes no independent escape-testing report, and the docs do not describe the microVM monitor by name.",
+      operatingSystems: [
+        "Linux guest images, including ubuntu-24.04, a toolbox image with Python, numpy, pandas, matplotlib, Node.js, git and GCC, and desktop- prefixed images",
+      ],
+    },
+    overview:
+      "guplet sells agent sandboxes as whole Linux computers rather than warmed functions: a gup is one microVM with its own kernel, disk and network, created through a REST API at api.guplet.com, the Python SDK (guplet-sdk), the TypeScript SDK or the CLI installed with one curl, and also reachable from an agent through a hosted Streamable HTTP MCP server. The API is unusually complete for a product this young. Create takes an image, a named or custom size and a ttl; exec streams NDJSON with an exec id and optional cost frames; background processes keep output by byte offset, files support resumable uploads and range downloads, ports become HTTPS endpoints, and the lifecycle verbs cover pause with memory, snapshot with or without memory, restore, resize without a restart and keepalive. Fast Spawn on the Pro plan takes a pre-started warm slot for tool calls, while an Agent Workstation image keeps a persistent workspace, shell and optional noVNC desktop. The security design is the part worth reading closely. A managed secret is never placed in the guest: its environment holds a placeholder, and a proxy outside the VM injects the real credential only on the hosts and header, query or path placement declared for it, with AWS SigV4 signing for AWS secrets. An allowlist can cut egress to named hosts, and the audit endpoint counts secret_used, secret_refused and egress_denied by minute. The limits are stated plainly: the platform is in beta, a new account waits for activation, the docs do not name the microVM monitor or publish independent escape testing, the free-tier Developer plan lacks Fast Spawn, templates and warm pools, and pricing currently keeps paused compute, disks and snapshots free without saying how long that lasts. Treat it as a Kubernetes-based hosted sandbox with an unusually explicit secrets boundary, and verify current pricing and plan terms before committing.",
+    keyFeatures: [
+      "One Linux microVM per gup, with its own kernel, disk and network",
+      "REST API, Python and TypeScript SDKs, CLI and hosted MCP server",
+      "Managed secrets stay outside the guest as placeholders",
+      "Egress gateway injects credentials only on approved hosts",
+      "Network allowlist per gup; direct IPs and unlisted hosts blocked",
+      "Pause keeps memory and disk and stops compute billing",
+      "Snapshots with or without memory; restore into a new gup",
+      "Resize vCPUs up or down on a running gup",
+      "Fast Spawn warm slots on the Pro plan",
+      "Agent Workstation with persistent workspace and optional desktop",
+      "Template builds from a Dockerfile; golden images start in about 2 s",
+      "Known limits: beta activation wait, no published escape testing, free-tier plan lacks Fast Spawn",
+    ],
+    sampleCode: {
+      language: "python",
+      filename: "guplet_quickstart.py",
+      code: `import guplet
+
+# Reads the team API key from GUPLET_TOKEN.
+client = guplet.Client()
+
+with client.create(os="toolbox", size="s", ttl=600) as gup:  # deleted at the end of the block
+    gup.wait()                                              # until the gup is Running
+    result = gup.run("python3 -c 'print(6*7)'")
+    print(result.stdout, result.exit_code)                  # "42\n" 0`,
+    },
+    openSource: false,
+    featured: false,
+    rating: 3.4,
+    status: "beta",
+    alternatives: ["e2b", "daytona", "modal", "microsandbox"],
+    relatedGuideIds: [
+      "ai-agent-sandbox-guide",
+      "egress-and-credential-isolation",
+      "sandbox-escapes-guide",
+    ],
+    createdAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+  },
+  {
+    id: "airgap",
+    slug: "airgap",
+    name: "airgap",
+    description:
+      "Apache-2.0 Rust MCP server that moves a coding agent's installs, builds and tests off the developer's machine and into single-use GMI Cloud AgentBox v2 microVMs, after scanning untrusted text for prompt injection and auditing dependency manifests, then scrubs secrets from the logs the agent reads back.",
+    logo: "AG",
+    logoBg: "#0B1020",
+    logoTextColor: "#A78BFA",
+    website: "https://www.useairgap.dev",
+    documentation: "https://www.useairgap.dev/docs",
+    github: "https://github.com/dhruvil-codes/airgap",
+    githubStars: 5,
+    builtOn: ["gmi-agentbox"],
+    productType: "open_source_tool",
+    categories: ["AI Agent Sandbox", "Code Execution", "Self-hosted"],
+    runtime: {
+      firecracker: null,
+      docker: false,
+      gvisor: false,
+      other: [
+        "Every command runs in a fresh GMI Cloud AgentBox v2 microVM, gmi.sandbox.medium (2 vCPU, 4 GiB) by default; small (1 vCPU, 2 GiB) and large (4 vCPU, 8 GiB) are selectable",
+        "Only explicitly passed UTF-8 files, up to 2000 files and 8 MiB, are packed into an in-memory tar.gz and uploaded to /workspace; there is no repository discovery, binary or symlink upload",
+        "The sandbox is deleted after the run, on success, failure, timeout and caller cancellation, and its lifetime is bounded by command budget plus 180 seconds",
+        "The provider's isolation is not certified by the project: airgap states that image trust, network egress including cloud metadata, provider retention and account authorization remain the provider's responsibility",
+      ],
+    },
+    deployment: {
+      cloud: false,
+      selfHosted: true,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: false,
+      snapshot: false,
+      fork: false,
+      gpu: false,
+      desktop: false,
+      mobile: false,
+      browser: false,
+      egressControl: false,
+      autoSleep: false,
+      api: true,
+      sdk: null,
+      cli: true,
+      mcp: true,
+      webhook: false,
+    },
+    lifecycle: {
+      idleBilling: "wall_clock",
+      pauseRetains: "none",
+      resumeTime:
+        "No pause or resume: each tool call creates a fresh sandbox and deletes it afterwards",
+      sessionLimit:
+        "One command per sandbox, default 120 seconds and at most 1800, plus up to 600 seconds for provisioning; the sandbox itself lives for the command budget plus 180 seconds",
+    },
+    pricing: {
+      model: ["Free Tier", "Open Source"],
+      freeTier: true,
+      pricingUrl: "https://github.com/dhruvil-codes/airgap",
+      verifiedAt: "2026-12-01",
+      costSummary:
+        "The server is free under MIT OR Apache-2.0 and runs locally with no telemetry, account or vendor meter. Its cloud tools spend the user's own GMI Cloud account: sandbox time bills to a compute-scoped GMI_AGENTBOX_API_KEY and model calls to a GMI_MAAS_API_KEY, while the local manifest audit, secret scrubber and configuration tools make no network calls. The project publishes no rate card of its own, so what a run costs depends on GMI AgentBox and GMI MaaS prices, and the pass-through is Pending audit.",
+      billingUnit: "your own GMI Cloud account, per sandbox run and per inference call",
+      transparency: "unverified",
+    },
+    techSpecs: {
+      bootTime:
+        "The first run per image builds a reusable template and can take minutes; later runs reuse it. The docs publish no boot latency figure",
+      maxVcpu:
+        "gmi.sandbox.small is 1 vCPU, medium 2 and large 4, chosen with GMI_AGENTBOX_INSTANCE_TYPE; nothing larger is supported",
+      maxRam: "2 GiB, 4 GiB or 8 GiB with the same three instance types",
+      storageLimit:
+        "A snapshot carries at most 2000 files and 8 MiB into /workspace; command output is redacted and returned, and the sandbox disk is discarded with the VM",
+      networkIsolation:
+        "airgap's boundary is around the developer's machine, not around the sandbox: GMI sandboxes have outbound internet, and the project says plainly it does not implement an offline environment or certify microVM isolation. Locally it refuses symlinked config files, path traversal, .git metadata and non-HTTPS provider URLs, disables redirects and proxies, caps response sizes and awaits cleanup. Inside the sandbox the provider's egress policy, account permissions and image trust apply, and the docs name cloud metadata such as 169.254.169.254 as the provider's responsibility.",
+      operatingSystems: [
+        "Client: Linux, macOS and Windows (x86_64 and ARM64 builds)",
+        "Sandbox: Linux, from rust:1-bookworm, node:20-bookworm or python:3.12-bookworm by default",
+      ],
+    },
+    overview:
+      "airgap is a small, explicit answer to a large problem: a coding agent that runs npm install or pytest on the developer's laptop can read SSH keys, cloud credentials and every checked-out repository. It registers as an MCP server in Claude Code, Cursor, VS Code, Factory Droid or any stdio client, and turns that class of work into a tool call that executes in a disposable Linux microVM on GMI Cloud AgentBox v2, with only the files the caller names. Around the execution it wraps three gates: an injection classifier on PR and issue text before any VM exists, a local manifest audit that flags lifecycle hooks and alternate dependency sources, and a local regex and entropy scrubber that redacts credentials before the agent reads the output. Receipts with SHA-256 hashes record what ran and are deliberately described as unsigned. The honest limits are the point of the documentation. The name is not literal: sandboxes have outbound internet, the provider's isolation is not certified by the project, and files passed in a tool call leave the machine. Sandboxes are one-command, at most 4 vCPU and 8 GiB, with no GPU, no persistence and no pause, so it is not a long-lived development environment. The project is days old at v0.2.0 with a handful of stars, and the security model lists false positives and negatives in both scanners, forgeable output and an unsigned receipt among its residual risks. The value is a narrow, auditable boundary with unusually candid documentation, not a hardened multi-tenant platform.",
+    keyFeatures: [
+      "Rust MCP server for Claude Code, Cursor, VS Code and Factory Droid",
+      "Commands run in disposable GMI AgentBox v2 microVMs",
+      "Prompt-injection scan before any sandbox exists",
+      "Local dependency-manifest audit with install scripts blocked by default",
+      "Secret redaction on output the agent reads",
+      "One call verifies a pull request from clone to verdict",
+      "Patch verification against clean base files",
+      "Six-phase static repository audit",
+      "Signed installer with checksum-verified release binaries",
+      "Self-hostable over Streamable HTTP with bearer auth and BYOK headers",
+      "No telemetry and no cloud call at startup",
+      "Known limits: sandboxes have internet, max 4 vCPU, no persistence, unsigned receipts",
+    ],
+    sampleCode: {
+      language: "json",
+      filename: "airgap-mcp.json",
+      code: `{
+  "mcpServers": {
+    "airgap": { "command": "npx", "args": ["-y", "airgap-mcp"] }
+  }
+}
+
+// Then ask in plain words: "use airgap to verify acme/api#142".
+// Tools: airgap_verify_pr, airgap_verify_patch, airgap_sandbox_run,
+// airgap_scan_injection, airgap_audit_supply, airgap_redact_secrets,
+// airgap_audit_repo, airgap_configure.`,
+    },
+    openSource: true,
+    featured: false,
+    rating: 3.3,
+    status: "beta",
+    alternatives: ["e2b", "spore", "agentjail", "sandbox-mcp"],
+    relatedGuideIds: [
+      "egress-and-credential-isolation",
+      "sandbox-escapes-guide",
+      "how-to-build-agent-environment",
+    ],
+    createdAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+  },
+  {
+    id: "hourglass",
+    slug: "hourglass",
+    name: "Hourglass",
+    description:
+      "Apache-2.0 sandbox router from Wind Stream that gives agents one interface to run commands, manage files and start workers across local Docker and nine cloud providers, routing by operating system, isolation tier and network policy, checking those requirements before dispatch, and recording a receipt with timing and estimated cost for each operation.",
+    logo: "HG",
+    logoBg: "#111827",
+    logoTextColor: "#FBBF24",
+    website: "https://windstream.ai",
+    documentation: "https://github.com/windstreamai/hourglass",
+    github: "https://github.com/windstreamai/hourglass",
+    githubStars: 0,
+    productType: "open_source_tool",
+    categories: ["AI Agent Sandbox", "Self-hosted", "Code Execution"],
+    runtime: {
+      docker: true,
+      firecracker: false,
+      gvisor: false,
+      other: [
+        "Local Docker Engine adapter with container isolation, enabled by default so the router works with no cloud keys",
+        "Cloud adapters for Fly Machines, E2B, Cloudflare Containers, Blaxel, Tensorlake and Boat (microVM), Modal (gVisor), Daytona (container) and Namespace Cloud (virtualized Apple Silicon macOS)",
+        "Requests name a workload kind, an OS and a minimum isolation tier; providers that cannot meet the requirement are filtered out before dispatch",
+        "Each adapter is a separate module with its own configuration and probe; Cloudflare and Modal have out-of-process bridges, and an additional provider is added by contributing an adapter",
+      ],
+    },
+    deployment: {
+      cloud: false,
+      selfHosted: true,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: false,
+      snapshot: false,
+      fork: false,
+      gpu: null,
+      desktop: false,
+      mobile: false,
+      browser: false,
+      egressControl: true,
+      autoSleep: false,
+      api: true,
+      sdk: null,
+      cli: true,
+      mcp: true,
+      webhook: false,
+    },
+    lifecycle: {
+      idleBilling: "wall_clock",
+      pauseRetains: "none",
+      resumeTime:
+        "No pause or resume: a job creates a sandbox, runs its commands and destroys it, and the receipt times provision, exec and teardown separately",
+      sessionLimit:
+        "No published timeout; the router waits for the provider to confirm a terminal state before recording a successful teardown, rather than trusting the destroy API's response",
+    },
+    pricing: {
+      model: ["Free Tier", "Open Source"],
+      freeTier: true,
+      pricingUrl: "https://github.com/windstreamai/hourglass",
+      verifiedAt: "2026-12-01",
+      costSummary:
+        "The router is Apache-2.0 with no account, plan or hosted tier: it runs on your machine and dispatches to sandbox providers you already pay. Sandbox time therefore bills to each provider at its own list price, in its own increments, with billing minimums, start fees and standby storage still applying. Hourglass ships a versioned rate card (providers.toml, catalog version 2026.11.2) that it uses to attach an estimated cost to every receipt next to the provider-reported cost, and the local Docker adapter is priced at zero. No vendor rate card exists because Hourglass sells nothing, so the router's own cost is Pending audit.",
+      billingUnit: "each provider's own invoice, estimated by a versioned local rate card",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "The README publishes a five-run p50 lifecycle benchmark from 2026-11-30: local Docker start, exec and destroy sum to 228 ms, E2B 581 ms, Daytona 1,229 ms, Modal 1,347 ms, Blaxel 1,598 ms, Boat 1,715 ms, Cloudflare 1,724 ms, Tensorlake 2,503 ms, a Fly cold create 4,621 ms, and Namespace macOS 26.9 s end to end",
+      maxVcpu:
+        "Not fixed by the router: limits are the chosen provider's and size is part of the routing request",
+      maxRam:
+        "Not fixed by the router: limits are the chosen provider's and size is part of the routing request",
+      storageLimit:
+        "Not published by the router; the provider's disk rules apply, and some providers bill standby storage between tool calls",
+      networkIsolation:
+        "Containment differs by adapter and is part of what the router matches: Docker and Daytona are containers, Fly, E2B, Cloudflare, Blaxel, Tensorlake, Boat and Namespace are microVMs, and Modal is gVisor. Outbound networking can be requested on or off per job, and the README's provider table records which adapters support disabling it. The router is not itself an isolation boundary, and the benchmarks note that a provider's destroy response can precede real shutdown, which is why Hourglass waits for a confirmed terminal state.",
+      operatingSystems: [
+        "Linux (all cloud adapters and Docker)",
+        "macOS on Apple Silicon (Namespace Cloud)",
+      ],
+    },
+    overview:
+      "Hourglass is the sandbox router Wind Stream built for its own Product Factory and then published: a Linux test suite, an isolated worker and a macOS build need different sandboxes, and the router makes that choice explicit rather than hiding it behind one vendor. A request names the workload, the operating system and a minimum isolation tier, optionally with a network policy, and Hourglass checks those requirements against the enabled providers before dispatch, so a microVM-only job cannot silently land in a container. The adapters cover local Docker plus Fly Machines, E2B, Cloudflare Containers, Modal, Daytona, Blaxel, Tensorlake, Boat and Namespace Cloud on virtualized Apple Silicon macOS. The same core is reachable from the CLI for single jobs, an HTTP/SSE gateway with an OpenAPI document, or a stdio MCP server for agent integrations, and every operation writes a receipt with timing and an estimated cost from a versioned rate card. The published benchmark is the most useful part of the project: five runs per provider with p50 provision, exec, teardown and full lifecycle, raw kernels and a separate teardown trace that caught a provider still sending traffic 13.87 seconds after its destroy call returned 200 OK. That finding shaped the design, and Hourglass now waits for a confirmed terminal state. The limits are maturity and ownership: v0.2.0, published days ago with no stars, a router rather than a runtime, no pause, no persistence contract across providers, provider-specific bridges for Cloudflare and Modal, and cost figures that remain estimates because the underlying invoices are the providers'. Read it as infrastructure for teams already using several sandbox vendors, and as unusually good public benchmark data even if you do not adopt the router.",
+    keyFeatures: [
+      "One interface across Docker and nine cloud sandbox providers",
+      "Routes by OS, isolation tier and outbound network policy",
+      "Rejects a provider that cannot meet the requirement before dispatch",
+      "Local Docker adapter works with no cloud keys",
+      "macOS builds through Namespace Cloud on Apple Silicon",
+      "CLI, HTTP/SSE gateway with OpenAPI, and stdio MCP server",
+      "Per-operation receipts with timing and estimated cost",
+      "Versioned provider rate card next to provider-reported cost",
+      "Published p50 lifecycle benchmarks with raw data",
+      "Teardown traces that wait for confirmed provider shutdown",
+      "Worker mode for long-lived processes, health checks and drain",
+      "Known limits: router not a runtime, v0.2.0, no pause or persistence",
+    ],
+    sampleCode: {
+      language: "bash",
+      filename: "hourglass-route.sh",
+      code: `# Route to an enabled Linux microVM with outbound networking disabled
+SBX=$(./target/release/hourglass sandbox --format json create \\
+  --os linux --min-isolation micro-vm --egress none | jq -r '.data.sandbox_id')
+./target/release/hourglass sandbox exec "$SBX" -- uname -srm
+./target/release/hourglass sandbox destroy "$SBX"
+
+# Route to virtualized Apple Silicon macOS
+MAC_SBX=$(./target/release/hourglass sandbox --format json create \\
+  --os macos | jq -r '.data.sandbox_id')
+./target/release/hourglass sandbox exec "$MAC_SBX" -- sw_vers`,
+    },
+    openSource: true,
+    featured: false,
+    rating: 3.2,
+    status: "beta",
+    alternatives: ["boxrouter", "sandboxrouter", "sandbox-router"],
+    relatedGuideIds: [
+      "ai-agent-sandbox-guide",
+      "firecracker-vs-docker-vs-gvisor",
+      "self-hosted-vs-cloud",
+    ],
+    createdAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+  },
+  {
+    id: "virtx",
+    slug: "virtx",
+    name: "VirtX",
+    description:
+      "Apache-2.0 microVM sandbox for AI agents from Brekkylab: Python, Node.js and Rust clients create libkrun Linux VMs with their own kernel and disk on a local server, a remote server or VirtX cloud, run commands as jobs with re-readable logs, open TCP ports in either direction, mount volumes that outlive the sandbox, attach the host GPU through Vulkan, and cut the network entirely.",
+    logo: "VX",
+    logoBg: "#0B0F14",
+    logoTextColor: "#34D399",
+    website: "https://virtx.sh/",
+    documentation: "https://virtx.sh/docs/",
+    github: "https://github.com/brekkylab/virtx",
+    githubStars: 64,
+    builtOn: ["libkrun"],
+    productType: "runtime_engine",
+    categories: ["AI Agent Sandbox", "MicroVM", "Self-hosted", "Code Execution"],
+    runtime: {
+      firecracker: false,
+      docker: false,
+      gvisor: false,
+      other: [
+        "Every sandbox is a libkrun microVM: a Linux guest with its own kernel on the host's hardware virtualization, with no Docker and no daemon",
+        "The host hypervisor is KVM on Linux, Hypervisor.framework on Apple silicon macOS, and the Windows Hypervisor Platform on Windows 11 x86_64",
+        "The root filesystem is an overlay of a read-only OCI image and a per-sandbox writable layer; images can be pulled from a registry or built from a recipe",
+        "The host GPU is passed into a sandbox through Vulkan with the venus driver, exposed as Virtio-GPU Venus; unavailable on VirtX cloud for now",
+        "Sandboxes with nothing using them are parked: the VM stops and its disk is kept, and the next command or file write boots it again",
+      ],
+    },
+    deployment: {
+      cloud: true,
+      selfHosted: true,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: true,
+      snapshot: false,
+      fork: false,
+      gpu: true,
+      desktop: true,
+      mobile: false,
+      browser: null,
+      egressControl: true,
+      autoSleep: true,
+      api: true,
+      sdk: true,
+      cli: true,
+      mcp: false,
+      webhook: false,
+    },
+    lifecycle: {
+      idleBilling: "usage_metered",
+      pauseRetains: "disk",
+      resumeTime:
+        "A parked sandbox boots again on its next command or file write with its files as they were; the README measures a new sandbox ready to run commands in 35 ms with 1 vCPU and 128 MB on an M3 Pro Mac, and the docs publish no separate resume figure",
+      sessionLimit:
+        "On VirtX cloud a sandbox unused for 30 days is deleted; a server started by Client.spawn() removes its sandboxes when the program ends, and a server you run keeps them",
+    },
+    sdkLanguages: ["Python", "TypeScript", "Rust"],
+    pricing: {
+      model: ["Free Tier", "Pay as you go", "Enterprise"],
+      freeTier: true,
+      pricingUrl: "https://virtx.sh/pricing/",
+      verifiedAt: "2026-12-01",
+      costSummary:
+        "VirtX cloud is pay as you go from credits bought ahead, with no subscription: running sandboxes are billed by the second for vCPUs at $0.0504 per vCPU-hour and memory at $0.0162 per GiB-hour, so the default 2 vCPU / 4 GiB sandbox costs $0.1656 an hour. Sandbox disks, volumes and custom images cost $0.10 per GiB-month, network traffic is not charged, and a parked sandbox pays for its disk only. Early access charges nothing and gives an approved account $10 of credits; purchased credits, once on sale, cost $10, $25, $100 or any amount from $5 to $1,000 and stay valid for 12 months. Below $0.10 no sandbox boots and at $0 an organization's sandboxes are parked with their disks kept. The SDKs, the local server and the code are free under Apache-2.0, so self-hosted use costs only the hardware, and Enterprise is by contact.",
+      billingUnit: "per second of running vCPU and GiB on VirtX cloud; free on your own hosts",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "A new sandbox is ready to run commands in 35 ms with 1 vCPU and 128 MB on an M3 Pro Mac (project measurement); the cloud and other hosts publish no figure",
+      maxVcpu:
+        "vcpus defaults to 4 and can be set per sandbox or changed on resize; VirtX cloud permits up to 8 vCPU and 100 vCPU across running sandboxes per organization",
+      maxRam:
+        "memory_mib defaults to 4096 and can be set per sandbox or changed on resize; VirtX cloud permits up to 16 GiB per sandbox",
+      storageLimit:
+        "disk_gib is the writable layer over the image, 2 GiB by default and up to 1024, deleted with the sandbox; volumes keep files after removal. VirtX cloud includes 50 GiB of sandbox disks, 50 GiB of volumes and 20 GiB of custom images per organization",
+      networkIsolation:
+        "Network is on by default and reaches public addresses but not the host's loopback or private addresses; network=False blocks outbound connections and name lookups, while explicitly opened ports still work. Ports carry plain TCP, in the sandbox or on local, forwarded by a PortForwarder and never opened at a public address on VirtX cloud. The hypervisor is the isolation boundary, not namespaces; there is no documented egress allowlist, and the project does not publish an independent escape-testing report.",
+      operatingSystems: [
+        "Linux guest VM on every host; hosts can be Linux with KVM, Apple silicon macOS with Hypervisor.framework, or Windows 11 x86_64 with the Windows Hypervisor Platform",
+        "Guest images are OCI, from a registry or built from a recipe",
+      ],
+    },
+    overview:
+      "VirtX is the runtime underneath Brekkylab's Ailoy SDK, published as a product in its own right: an Apache-2.0 client-server system that boots Linux microVMs on libkrun with no Docker and no daemon, in Python, Node.js or Rust. The same client code reaches three servers, which is the design's best idea: Client.spawn() starts virtx-stdio as a child process for local use, Client.connect() reaches a virtx-server-tcp a team runs, or VirtX cloud, so moving a workload from a laptop to a shared host to the cloud changes one line. The sandbox model is more complete than most: images are OCI, the root is a read-only image plus a per-sandbox writable layer, volumes persist across sandboxes and can mount Notion, Google Drive or OneDrive read-only, every command is a job with a log readable from any point, ports carry TCP in either direction with a PortForwarder, and the host GPU is available through Vulkan where the guest can see Virtio-GPU Venus. Parked sandboxes keep their disk and boot again on use, and a cloud sandbox left 30 days is deleted. The limits are early-days ones. The API is at 0.2 and can change between minor versions; there is no snapshot or fork primitive, only volumes; the GPU is local-only for now; there is no egress allowlist beyond network on or off; macOS needs Apple silicon, Windows needs the Hypervisor Platform feature, and cloud access is an approved early-access account. It is a strong fit for local-first agents and teams that want one runtime from laptop to cloud, and a poor fit for anyone needing pause, snapshots or memory-level forks.",
+    keyFeatures: [
+      "libkrun microVMs with their own kernel, no Docker or daemon",
+      "Python, Node.js and Rust clients over one HTTP protocol",
+      "Local server, remote server or VirtX cloud from one line",
+      "OCI images pulled from a registry or built from a recipe",
+      "Commands are jobs with re-readable output logs",
+      "Named volumes persist after a sandbox is removed",
+      "Mount Notion, Google Drive or OneDrive as files",
+      "TCP ports forwarded in either direction",
+      "Host GPU through Vulkan on Linux, macOS and Windows",
+      "network=False cuts outbound access entirely",
+      "Parked sandboxes keep their disk and wake on use",
+      "Known limits: no snapshots or forks, local GPU only, API at 0.2",
+    ],
+    sampleCode: {
+      language: "python",
+      filename: "virtx_quickstart.py",
+      code: `import asyncio
+import os
+
+from virtx import BearerAuth, Client
+
+
+async def main() -> None:
+    async with Client.connect(
+        "https://cloud.virtx.sh",
+        BearerAuth(os.environ["VIRTX_API_KEY"]),
+    ) as client:
+        await client.pull_image("alpine:latest").complete()
+        sandbox = await client.create_sandbox("alpine:latest", network=False)
+        try:
+            await sandbox.exec(["echo", "Hello, world!"]).complete(print=True)
+        finally:
+            await sandbox.remove()
+
+
+asyncio.run(main())
+
+# On your own machine, replace Client.connect(...) with Client.spawn().`,
+    },
+    openSource: true,
+    featured: false,
+    rating: 3.5,
+    status: "beta",
+    alternatives: ["ailoy", "microsandbox", "e2b", "daytona"],
+    relatedGuideIds: [
+      "ai-agent-sandbox-guide",
+      "firecracker-vs-docker-vs-gvisor",
+      "self-hosted-vs-cloud",
+    ],
+    createdAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+  },
+  {
+    id: "sandboxplease",
+    slug: "sandboxplease",
+    name: "SandboxPlease",
+    description:
+      "One API, CLI, MCP server and TypeScript/Python SDKs over 25 agent sandbox providers: each create picks a provider by price or measured latency, honours an explicit order or region, filters on capabilities such as pause, GPUs or a microVM isolation tier, and falls back when one refuses; billing is the provider's list price with a 0% router fee, on credits or your own provider keys.",
+    logo: "SP",
+    logoBg: "#0B1220",
+    logoTextColor: "#93C5FD",
+    website: "https://sandboxplease.com",
+    documentation: "https://sandboxplease.com/docs",
+    github: "https://github.com/minitap-ai/sandboxplease-sdks",
+    githubStars: 0,
+    productType: "commercial_saas",
+    categories: ["AI Agent Sandbox"],
+    runtime: {
+      firecracker: null,
+      docker: null,
+      gvisor: null,
+      other: [
+        "The router runs no isolation of its own: every sandbox is a sandbox on the provider the create picked, and the catalog records each provider's tier as microVM, gVisor or container",
+        "A create can require a minimum isolation tier (microvm > gvisor > container), a provider, region (eu, us or asia) or capability, and then routes only among the providers that have it",
+        "Providers could not be enumerated from a single first-party page: the vendor states 25 providers and the catalog is served by GET /v1/catalog",
+      ],
+    },
+    deployment: {
+      cloud: true,
+      selfHosted: false,
+      byoc: true,
+    },
+    capabilities: {
+      persistent: null,
+      snapshot: true,
+      fork: true,
+      gpu: true,
+      desktop: null,
+      mobile: true,
+      browser: null,
+      egressControl: true,
+      autoSleep: true,
+      api: true,
+      sdk: true,
+      cli: true,
+      mcp: true,
+      webhook: null,
+    },
+    lifecycle: {
+      idleBilling: "usage_metered",
+      sessionLimit:
+        "timeout is the most a sandbox lives: 3600 seconds by default, up to 86400 or the provider's own maximum, whichever is lower. An account runs up to 20 sandboxes at once, paused ones included, and during its first 7 days 3 at once at a 3600-second cap. Snapshot copies expire after 7 days.",
+    },
+    sdkLanguages: ["TypeScript", "Python"],
+    pricing: {
+      model: ["Free Tier", "Pay as you go", "Enterprise"],
+      freeTier: true,
+      pricingUrl: "https://sandboxplease.com/pricing",
+      verifiedAt: "2026-12-01",
+      costSummary:
+        "The router charges a 0% fee and no markup: $10 of credits buys $10 of sandbox time billed by the provider in its own increments, per second on most, and with your own provider keys the provider bills your account directly and SandboxPlease adds no fee. Top-ups start at $10, with a $5 bonus on the first. Mobile devices bill per started minute, rounded up: $0.05 for an Android phone or tablet, $0.10 for an iPhone, iPad or Apple Watch simulator, $0.20 for the iPhone Duo foldable, on top of the sandbox's compute. A new account gets a 5-minute free try without a card, and adding a card gives $1 of credit without a charge. Enterprise adds volume contracts and invoicing. Each provider's own compute rate is its list price and is not reproduced here.",
+      billingUnit:
+        "per second of sandbox runtime at the picked provider's list price, plus per started minute for attached mobile devices",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "The router publishes no boot figure of its own; each sandbox reports cold_start_ms, and a create can sort providers by measured median cold start plus command round trip (sort: latency) instead of by price",
+      maxVcpu:
+        "Sizes are small (1 vCPU, 2 GB), standard (2 vCPU, 4 GB, the default), large (8 vCPU, 16 GB) or a custom {cpu, memory_gb}; what a sandbox actually gets is the provider's machine, and a create can require a minimum such as vcpu 8",
+      maxRam:
+        "2 GB on small, 4 GB on standard, 16 GB on large or a custom memory_gb; the provider's own ceiling applies",
+      networkIsolation:
+        "The network policy is passed to the provider: a host allowlist, deny-all, or an internet tier (open > developer > registries > none), plus ports, static IP or private networking where supported; a create can require egress_allowlist so only providers that enforce one are considered. SandboxPlease adds no isolation layer of its own, so the boundary is whatever the picked provider runs, and a create can require a microVM or gVisor tier.",
+      operatingSystems: [
+        "Linux guests on the providers that offer them; macOS on Apple silicon providers and Windows guests are routed only when a create asks for os: macos or os: windows",
+      ],
+    },
+    overview:
+      "SandboxPlease is a router rather than a sandbox runtime, which makes it useful for exactly the problem that setting up one provider does not solve: a workload that needs a GPU today, a Mac image tomorrow and the cheapest possible box the day after, without three integrations. One POST /v1/sandboxes with sandbox: auto starts a sandbox on whichever provider fits, ordered by price or by the vendor's measured cold-start latency, pinned with provider: { order: [] } or restricted with provider: { require: [...] } on capabilities such as pause, ports, a starting vCPU count, a GPU model, an isolation tier or a region. If the chosen provider refuses, allow_fallbacks moves down the order and the response records which provider answered and why, and a POST /v1/quote returns the price and the provider before anything starts. The same API covers exec with streaming, file transfer, ports, pause and resume, snapshots and parallel copies, templates, provider-native options, idempotent creates and key policies with spend caps; a CLI, TypeScript and Python SDKs and an MCP server expose all of it, and mobile devices (Android phones and tablets, iOS, iPad and watch simulators) run on miniSandbox at a published per-minute price. Two kinds of account exist, credits at the provider's list price and BYOK on your own provider keys, both with a 0% router fee. The limits follow from the model. The router cannot give a provider a feature it lacks, so pause, snapshots, forks, egress allowlists and GPUs work only where the create routes to a provider that has them, a snapshot never leaves its provider, copies count toward the running limit, and snapshots expire after 7 days. There is no self-hosted router, the catalog is the only complete provider list, and the SDKs are at 0.x. It is a sensible front door for teams that already know which providers they trust; it is not a substitute for one when the isolation tier itself is the product.",
+    keyFeatures: [
+      "One API over 25 agent sandbox providers",
+      "Routing by price or measured cold-start latency",
+      "Capability requirements: pause, ports, vCPU, GPU, isolation tier, region",
+      "Automatic fallback when a provider refuses a sandbox",
+      "Quote endpoint returns price and provider before a create",
+      "Pause and resume, snapshots and parallel copies where the provider supports them",
+      "Credits at the provider's list price with a 0% router fee",
+      "BYOK: run on your own provider keys with no fee",
+      "Network allowlists, deny-all and internet tiers passed to the provider",
+      "Mobile devices: Android, iOS, iPad and watch simulators, billed per minute",
+      "TypeScript and Python SDKs, CLI, and an MCP server",
+      "Key policies with spend caps and per-key credit limits",
+    ],
+    sampleCode: {
+      language: "python",
+      filename: "sandboxplease_quickstart.py",
+      code: `from sandboxplease import SandboxPlease
+
+
+with SandboxPlease() as sp, sp.sandboxes.create() as sbx:
+    out = sbx.exec("echo hello from $(hostname)", check=True)
+    print(f"{sbx.provider}: {out.stdout}")
+
+# Pin a provider or a size with "e2b/standard", order fallbacks with
+# provider={"order": ["e2b", "daytona"]}, or ask for capabilities with
+# provider={"require": ["pause", "ports"]}.`,
+    },
+    openSource: false,
+    featured: false,
+    rating: 3.3,
+    status: "beta",
+    alternatives: ["sandboxrouter", "boxrouter", "sandbox-router", "e2b", "daytona"],
+    relatedGuideIds: [
+      "ai-agent-sandbox-guide",
+      "self-hosted-vs-cloud",
+      "egress-and-credential-isolation",
+    ],
+    createdAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "unkernel",
     slug: "unkernel",
     name: "unkernel",
