@@ -16416,14 +16416,14 @@ tocker compose up`,
   {
     id: "lumicloud",
     slug: "lumicloud",
-    name: "LumiCloud",
+    name: "LumiCage",
     description:
-      "Hosted sandboxes for AI agents in Singapore that serve E2B's API on Firecracker microVMs: E2B's Python and JavaScript SDKs work after two environment variables, with pause that keeps memory, browser and desktop templates, custom templates, egress rules, Standard Webhooks and an MCP server.",
+      "LumiCage, the sandbox service of LumiCloud (renamed from LumiCloud sandboxes on 2 December 2026): hosted sandboxes for AI agents in Singapore that serve E2B's API on Firecracker microVMs: E2B's Python and JavaScript SDKs work after two environment variables, with pause that keeps memory, browser and desktop templates, custom templates, egress rules, Standard Webhooks and an MCP server.",
     logo: "LC",
     logoBg: "#0B1220",
     logoTextColor: "#7DD3FC",
-    website: "https://lumicloud.ai",
-    documentation: "https://lumicloud.ai/docs",
+    website: "https://lumicage.com",
+    documentation: "https://lumicage.com/docs",
     productType: "commercial_saas",
     categories: ["AI Agent Sandbox", "MicroVM", "Code Execution"],
     runtime: {
@@ -16434,7 +16434,7 @@ tocker compose up`,
         "Every sandbox is a Firecracker microVM with its own Linux kernel and KVM virtualization",
         "On the host the virtual-machine monitor runs jailed with seccomp filters and a dedicated user, and customer workload machines are separate from the control plane",
         "Templates start from E2B base images; public templates are base, code-interpreter-v1, browser, browser-2g, desktop and desktop-2g",
-        "The service runs E2B's open-source sandbox infrastructure (Apache-2.0) on LumiCloud's own machines in Singapore",
+        "The service runs E2B's open-source sandbox infrastructure (Apache-2.0) on LumiCloud's own machines in Singapore, sold under the LumiCage name",
       ],
     },
     deployment: {
@@ -16462,7 +16462,7 @@ tocker compose up`,
       idleBilling: "idle_free",
       pauseRetains: "memory",
       resumeTime:
-        "A paused sandbox is resumed by its ID with its memory, files and processes. The home page claims boots under 200 ms; LumiCloud publishes no separate resume latency.",
+        "A paused sandbox is resumed by its ID with its memory, files and processes. The home page claims about 145 ms to resume after a pause from Singapore, a vendor figure backed by a daily resume benchmark against E2B.",
       sessionLimit:
         "Longest run is 1 hour on Base and 24 hours on Pro. A sandbox created through MCP lives 15 minutes unless asked otherwise, and each call keeps it alive for at least 10 more minutes.",
     },
@@ -16470,16 +16470,16 @@ tocker compose up`,
     pricing: {
       model: ["Free Tier", "Subscription", "Pay as you go"],
       freeTier: true,
-      pricingUrl: "https://lumicloud.ai/docs/limits-and-billing",
-      verifiedAt: "2026-11-30",
+      pricingUrl: "https://lumicage.com/docs/limits-and-billing",
+      verifiedAt: "2026-12-05",
       costSummary:
-        "Usage is billed per millisecond of running time at $0.015 per vCPU-hour and $0.005 per GiB-hour of memory; paused sandboxes are not charged for running and cost only storage. Snapshots of paused sandboxes and your own templates cost $0.080 per GiB-month beyond the plan's free storage, and public templates are never charged. Base is $0 with 10 concurrent sandboxes, up to 4 vCPU and 8 GiB, 1-hour runs, 5 GiB of disk and 5 GiB of free storage; Pro is $29 per month including $29 of usage, 50 concurrent, up to 8 vCPU and 16 GiB, 24-hour runs, 20 GiB of disk and 20 GiB of free storage. New customers get $10 of credit without a card and $40 more after verifying a card, each within 30 days; usage is charged to the prepaid balance daily at midnight Singapore time.",
+        "Usage is billed per millisecond of running time at $0.025 per vCPU-hour and $0.008 per GiB-hour of memory, the prices that took effect on 3 December 2026 (usage before the change keeps the old prices); paused sandboxes are not charged for running and cost only storage. Snapshots of paused sandboxes and your own templates cost $0.080 per GiB-month beyond the plan's free storage, and public templates are never charged. Base is $0 with 10 concurrent sandboxes, up to 4 vCPU and 8 GiB, 1-hour runs, 5 GiB of disk and 5 GiB of free storage; Pro is $29 per month including $29 of usage, 50 concurrent, up to 8 vCPU and 16 GiB, 24-hour runs, 20 GiB of disk and 20 GiB of free storage. New customers get $10 of credit without a card and $40 more after verifying a card, each within 30 days; usage is charged to the prepaid balance daily at midnight Singapore time.",
       billingUnit: "per millisecond of vCPU and memory while running, plus GiB-month storage",
       transparency: "official_verified",
     },
     techSpecs: {
       bootTime:
-        "The home page claims boots under 200 ms. The published benchmark measures create-to-first-command for LumiCloud and other providers daily rather than a standalone boot figure.",
+        "The home page claims boots under 200 ms and about 140 ms to create a sandbox from Singapore. The published benchmark measures create-to-first-command for LumiCage and other providers daily rather than a standalone boot figure.",
       maxVcpu: "Up to 4 vCPU on Base, 8 vCPU on Pro",
       maxRam: "8 GiB on Base, 16 GiB on Pro",
       storageLimit:
@@ -16489,7 +16489,7 @@ tocker compose up`,
       operatingSystems: ["Linux guests from E2B base images (base is e2bdev/base)"],
     },
     overview:
-      "LumiCloud is a hosted operator of E2B's open-source sandbox stack rather than a new API: set E2B_DOMAIN to lumicloud.dev and an E2B-compatible key, and E2B's Python and JavaScript SDKs, the code-interpreter and desktop SDKs, and multi-provider tools such as ComputeSDK run unchanged. That is a deliberate bet on switching costs, because a team already using E2B can evaluate LumiCloud by changing two environment variables, and its E2B-compatibility page lists exactly which features are exercised daily against production, including create, commands, files, ports, pause and resume, templates and egress rules. The platform itself is conventional in the good sense: one Firecracker microVM per sandbox, a jailed VMM with seccomp and a dedicated user, paused sandboxes kept as snapshots in object storage, and browser and desktop templates with Chromium on CDP at port 9222 and E2B's desktop SDK. Egress is layered, with fixed platform rules, account defaults and per-sandbox rules that can only narrow. The limits are stated plainly: one region in Singapore, no sandbox outside it, no custom DNS servers, no BYO egress proxy and no domain names in deny lists, and no documented fork or multi-sandbox snapshot branching. The company is new, the service is priced aggressively at $0.015 per vCPU-hour with prepaid balance billing, and the daily benchmark is its own, so treat the performance comparison as vendor evidence. For teams already on E2B's API that want a Singapore region or lower rates, it is the lowest-friction alternative in the catalog.",
+      "LumiCage, the sandbox service that LumiCloud (LUMI CLOUD PTE. LTD., Singapore) renamed from \"LumiCloud sandboxes\" on 2 December 2026, is a hosted operator of E2B's open-source sandbox stack rather than a new API: set E2B_DOMAIN to lumicage.dev and an E2B-compatible key, and E2B's Python and JavaScript SDKs, the code-interpreter and desktop SDKs, and multi-provider tools such as ComputeSDK run unchanged. That is a deliberate bet on switching costs, because a team already using E2B can evaluate LumiCage by changing two environment variables, and its E2B-compatibility page lists exactly which features are exercised daily against production, including create, commands, files, ports, pause and resume, templates and egress rules. The platform itself is conventional in the good sense: one Firecracker microVM per sandbox, a jailed VMM with seccomp and a dedicated user, paused sandboxes kept as snapshots in object storage, and browser and desktop templates with Chromium on CDP at port 9222 and E2B's desktop SDK. Egress is layered, with fixed platform rules, account defaults and per-sandbox rules that can only narrow. The limits are stated plainly: one region in Singapore, no sandbox outside it, no custom DNS servers, no BYO egress proxy and no domain names in deny lists, and no documented fork or multi-sandbox snapshot branching. The company is new, the price rose on 3 December 2026 to $0.025 per vCPU-hour and $0.008 per GiB-hour with prepaid balance billing, which the home page still describes as about half of E2B's usage price, and the daily benchmark is its own, so treat the performance comparison as vendor evidence. For teams already on E2B's API that want a Singapore region or lower rates, it is the lowest-friction alternative in the catalog.",
     keyFeatures: [
       "E2B-compatible API: the same SDKs with E2B_DOMAIN and an API key",
       "Firecracker microVM per sandbox with its own Linux kernel",
@@ -16506,11 +16506,11 @@ tocker compose up`,
     ],
     sampleCode: {
       language: "python",
-      filename: "lumicloud-quickstart.py",
+      filename: "lumicage-quickstart.py",
       code: `import os
 
-os.environ["E2B_DOMAIN"] = "lumicloud.dev"
-os.environ["E2B_API_KEY"] = "<your LumiCloud key>"
+os.environ["E2B_DOMAIN"] = "lumicage.dev"
+os.environ["E2B_API_KEY"] = "<your LumiCage key>"
 
 from e2b import Sandbox
 
@@ -16536,7 +16536,7 @@ sandbox.kill()`,
       "egress-and-credential-isolation",
     ],
     createdAt: "2026-11-30",
-    updatedAt: "2026-11-30",
+    updatedAt: "2026-12-05",
   },
   {
     id: "hermitbox",
@@ -21383,6 +21383,7 @@ console.log(sandbox.name, sandbox.id);`,
       "TypeScript and Python SDKs, a qr CLI, REST and a hosted MCP server",
       "Audit log of commands, files, approvals and blocked connections",
       "Free plan with $5 of sandbox time a month and no card",
+      "Agent Playground, a visual flow builder announced on 4 December 2026 that runs flows on Sandboxes with approval steps",
     ],
     sampleCode: {
       language: "typescript",
@@ -21416,6 +21417,621 @@ await sbx.destroy();`,
       "firecracker-vs-docker-vs-gvisor",
     ],
     createdAt: "2026-12-03",
+    updatedAt: "2026-12-05",
+  },
+  {
+    id: "ring0-run",
+    slug: "ring0-run",
+    name: "ring0.run",
+    description:
+      "Proprietary hosted US bare-metal cloud of dedicated KVM microVMs for autonomous agents, with live RAM and disk hibernation at $0.00 per second asleep, live forking, an encrypted secrets vault, and host-enforced egress that injects credentials, caps spend and holds risky calls for human approval.",
+    logo: "R0",
+    logoBg: "#0B1220",
+    logoTextColor: "#FCD34D",
+    website: "https://ring0.run",
+    documentation: "https://ring0.run/docs",
+    github: "https://github.com/ring0run/sdk-ts",
+    githubStars: 0,
+    productType: "commercial_saas",
+    categories: ["AI Agent Sandbox", "MicroVM", "Code Execution"],
+    runtime: {
+      firecracker: null,
+      docker: true,
+      gvisor: false,
+      other: [
+        "Every sandbox is a hardware-virtualized KVM microVM with its own dedicated Ubuntu 24.04 LTS kernel on US bare metal, never a shared container kernel or a userspace syscall emulator",
+        "The vendor does not name its virtual-machine monitor",
+        "Full systemd, root and sudo inside the guest, with native Docker CE, BuildKit and Compose; hardware /dev/kvm for nested virtualization is an opt-in flag",
+        "Each microVM sits on its own point-to-point Layer-3 link with no shared Layer-2 broadcast domain",
+        "Capacity is backed 1:1 by physical hardware with zero oversubscription",
+      ],
+    },
+    deployment: {
+      cloud: true,
+      selfHosted: false,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: true,
+      snapshot: true,
+      fork: true,
+      gpu: null,
+      desktop: true,
+      mobile: false,
+      browser: null,
+      egressControl: true,
+      autoSleep: true,
+      api: true,
+      sdk: true,
+      cli: true,
+      mcp: true,
+      webhook: true,
+    },
+    lifecycle: {
+      idleBilling: "idle_free",
+      pauseRetains: "memory",
+      resumeTime:
+        "344-492 ms wake from a fully hibernated microVM on HTTP, WebSocket, SSH or a host-managed schedule, measured by the vendor; a disk-only wake with nested KVM enabled is about 2.6 s",
+      sessionLimit:
+        "A microVM runs until it is hibernated, stopped or deleted; an idle-hibernate timeout and a hard time-to-live are settable per sandbox, for example 600 s and 86,400 s in the vendor's CLI example",
+    },
+    sdkLanguages: ["TypeScript", "Python"],
+    pricing: {
+      model: ["Free Tier", "Subscription", "Pay as you go"],
+      freeTier: true,
+      pricingUrl: "https://ring0.run",
+      verifiedAt: "2026-12-05",
+      costSummary:
+        "Compute is metered per second while a microVM is running and is $0.00 per second while it is hibernated: micro (1 vCPU, 2 GiB, 25 GiB disk) $0.0090 per hour, small (2 vCPU, 4 GiB, 51 GiB) $0.0225, default (4 vCPU, 8 GiB, 51 GiB) $0.0450, large (8 vCPU, 16 GiB, 111 GiB) $0.0900 and xlarge (16 vCPU, 32 GiB, 251 GiB) $0.1800. Free is $0 with 10 hours a week on micro and small, up to 2 concurrent, and every feature included; Indie is $20 a month with $20 of compute credit for up to 100 concurrent micro to large; Pro is $100 with $100 of credit, adds xlarge and up to 300 concurrent; Scale is $500 with $500 of credit, up to 1,000 concurrent and an optional dedicated egress IPv4. Each paid plan converts its fee into credit before pay-as-you-go overage applies, and egress is subject to fair-use protections rather than a metered bandwidth price.",
+      billingUnit: "per second of running vCPU and memory, $0.00 while hibernated",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "142 ms to claim a microVM from the warm pool and 2.64 s for a fresh cold boot to ready, both measured by the vendor on its own bare-metal hardware",
+      maxVcpu:
+        "16 vCPU on xlarge, available on the Pro and Scale plans; Free is limited to micro and small",
+      maxRam: "32 GiB on xlarge",
+      storageLimit: "25 GiB on micro up to 251 GiB NVMe on xlarge",
+      networkIsolation:
+        "The hardware KVM boundary and a dedicated point-to-point Layer-3 link isolate each microVM, and host-side controls drop cloud metadata, private internal ranges, rogue resolvers and unsolicited inbound traffic outside the guest. A host egress gateway verifies TLS server names against HTTP Host headers, enforces domain allowlists, swaps placeholder tokens for real secrets so no real key enters guest memory, environment or snapshots, returns HTTP 429 from sliding-window spend caps before the upstream is billed, and holds listed calls for human approval from the console, CLI or webhook. The policy can be updated on a running microVM.",
+      operatingSystems: [
+        "Ubuntu 24.04 LTS guest with a dedicated kernel",
+        "Hosted on US bare metal only; the CLI runs on macOS, Linux and Windows",
+      ],
+    },
+    overview:
+      "ring0.run is a hosted bare-metal cloud that sells one thing, an agent-sized Linux machine with its own kernel that costs nothing while it sleeps. The pitch rests on three mechanisms the vendor documents. First, each sandbox is a hardware-virtualized KVM microVM on US bare metal with a strict one-to-one capacity floor, so there is no memory overcommit and no noisy neighbor. Second, a microVM can hibernate its RAM and disk, keeping processes, tmux panes and dev servers, bill $0.00 per second while asleep, wake in under half a second on an HTTP request, SSH or a host-managed cron timer, and fork a live clone in about 1.6 seconds from the same authenticated state. Third, security is enforced outside the guest: real API keys live in an encrypted organization vault, the guest sees only placeholders, and a host gateway swaps in the secret, caps spend per endpoint with HTTP 429, and can hold a destructive call for a person to approve. Around that sit a CLI, REST and server-sent events, TypeScript and Python SDKs, a stdio MCP server, a GitHub Action for ephemeral runners, an on-demand 1080p virtual desktop and seven agent deployment guides. The platform itself is proprietary and the SDK, MCP server and adapters are MIT. The limits are those of a new service: the GitHub organization and SDK repositories are two days old with no stars, the vendor does not name its hypervisor, regions are US only, GPUs are not offered, and every latency, benchmark and security claim is the vendor's own measurement on its own hardware with no third-party audit or compliance attestation listed.",
+    keyFeatures: [
+      "Dedicated KVM microVM with its own Ubuntu 24.04 kernel on US bare metal",
+      "Zero oversubscription with a 1:1 physical capacity floor",
+      "142 ms warm-pool claim and 2.64 s cold boot, vendor measured",
+      "Live RAM and disk hibernation at $0.00 per second asleep",
+      "344-492 ms transparent wake on HTTP, SSH or host cron schedules",
+      "Live RAM and disk fork in 1.59 s, or disk-only fork",
+      "Encrypted organization secrets vault with per-secret domain limits",
+      "Host-enforced egress: domain allowlists, secret injection, 429 spend caps and human approval holds",
+      "Native Docker and Compose, opt-in /dev/kvm for nested virtualization",
+      "CLI, REST with server-sent events, TypeScript and Python SDKs, and a stdio MCP server",
+      "On-demand 1080p virtual desktop with screenshot and input API",
+      "Free plan with 10 hours a week and every feature; paid plans from $20 a month",
+    ],
+    sampleCode: {
+      language: "typescript",
+      filename: "ring0_agent.ts",
+      code: `import { Ring0Client } from "@ring0/sdk";
+
+const client = new Ring0Client({
+  apiKey: process.env.RING0_API_KEY,
+});
+
+const sbx = await client.createSandbox({ name: "agent-worker", size: "default" });
+const out = await client.exec(sbx.id, { cmd: "uname -a" });
+console.log(out.stdout);
+
+await client.hibernateSandbox(sbx.id);
+console.log("Wake-on-HTTP preview:", client.previewUrl(sbx.id, 3000));`,
+    },
+    openSource: false,
+    featured: false,
+    rating: 3.8,
+    status: "active",
+    alternatives: ["e2b", "daytona", "modal", "quiet-robot-sandboxes"],
+    relatedGuideIds: [
+      "ai-agent-sandbox-guide",
+      "idle-bill-guide",
+      "egress-and-credential-isolation",
+      "firecracker-vs-docker-vs-gvisor",
+    ],
+    createdAt: "2026-12-04",
+    updatedAt: "2026-12-05",
+  },
+  {
+    id: "enclo",
+    slug: "enclo",
+    name: "enclo",
+    description:
+      "MIT-licensed local microVM sandboxes for coding agents: a Rust daemon boots libkrun microVMs on your own Mac, Linux or Windows machine, exposes nine MCP tools to Claude Code and Codex, and can deploy itself to remote hosts over SSH.",
+    logo: "EN",
+    logoBg: "#0B1220",
+    logoTextColor: "#86EFAC",
+    website: "https://enclo.nstlopez.com",
+    documentation: "https://enclo.nstlopez.com/llms.txt",
+    github: "https://github.com/Nsttt/enclo",
+    githubStars: 1,
+    productType: "open_source_tool",
+    categories: ["AI Agent Sandbox", "MicroVM", "Self-hosted", "Code Execution"],
+    runtime: {
+      firecracker: false,
+      docker: false,
+      gvisor: false,
+      other: [
+        "Each sandbox is a microVM booted through libkrun, with a private sparse disk image per sandbox and a per-sandbox supervisor process (enclo-shim)",
+        "The default guest is a Wolfi Linux (glibc) image matching the host CPU architecture; any public OCI image can be booted instead and then runs as root",
+        "macOS uses Apple silicon only, Linux needs x86-64 with /dev/kvm (arm64 by building from source), and Windows x86-64 needs the Windows Hypervisor Platform",
+        "Docker, Docker Compose and Buildx are pre-installed inside the guest rather than used as the isolation layer",
+      ],
+    },
+    deployment: {
+      cloud: false,
+      selfHosted: true,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: true,
+      snapshot: false,
+      fork: false,
+      gpu: false,
+      desktop: false,
+      mobile: false,
+      browser: null,
+      egressControl: false,
+      autoSleep: true,
+      api: true,
+      sdk: false,
+      cli: true,
+      mcp: true,
+      webhook: false,
+    },
+    lifecycle: {
+      idleBilling: "idle_free",
+      pauseRetains: "disk",
+      resumeTime:
+        "A stopped sandbox boots again on the next command, in about 0.2 to 0.25 s on Apple silicon according to the docs; background processes do not survive a shutdown",
+      sessionLimit:
+        "A sandbox shuts down after 15 minutes with no active command, and enclo new --idle-timeout 0 keeps it up until stopped; an optional --ttl is settable",
+    },
+    pricing: {
+      model: ["Free Tier", "Open Source"],
+      freeTier: true,
+      pricingUrl: "https://github.com/Nsttt/enclo",
+      verifiedAt: "2026-12-05",
+      costSummary:
+        "enclo is MIT-licensed software that runs on hardware you own, and neither the documentation nor the repository lists a paid plan or a hosted service, so the only cost is the machine it runs on and the roughly 2.8 GB compressed base image downloaded once. Remote hosts are your own machines reached over SSH.",
+      billingUnit: "your own hardware; no vendor meter",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "About 0.25 s for a cold command including VM boot on Apple silicon, 0.2 s in the quickstart, and about 5 ms for a warm command, as stated in the vendor docs; nested virtualization on Linux boots more slowly",
+      maxVcpu:
+        "Defaults to 2 vCPUs; a single sandbox is capped at the host's core count, and all running sandboxes together at 4 times the host cores",
+      maxRam:
+        "Defaults to 2048 MiB, from 128 MiB up to half of host memory per sandbox, with total running memory capped at host memory",
+      storageLimit:
+        "A 64 GiB sparse disk per sandbox that takes about 5.5 MB when empty, plus a base image of about 4 GB on disk shared by all sandboxes",
+      networkIsolation:
+        "Each sandbox is a microVM with no host directories mounted; files move in and out only through explicit push and pull. Outbound internet is on by default with loopback, private IP ranges and cloud metadata addresses blocked, and a sandbox can be created with no network at all; an open policy is a CLI-only option that is disabled by default and never enabled for MCP sandboxes. The docs state that on macOS the process running the microVM is not yet sandboxed, so a guest escape would run with the user's permissions, and that any process running as the same user can talk to the local daemon.",
+      operatingSystems: [
+        "Guest: Wolfi Linux, or any public OCI image",
+        "Host: macOS on Apple silicon, Linux x86-64 with KVM, Windows x86-64",
+      ],
+    },
+    overview:
+      "enclo is a small personal-scale answer to letting a coding agent run commands without touching your files. A per-user daemon boots one libkrun microVM per sandbox on the machine you already have, and enclo mcp exposes nine tools to Claude Code, Codex or any stdio MCP client so the agent can run code, push and pull files, run background servers and manage named base sandboxes. The default Wolfi guest comes with Node.js, Python, Go, Rust, Java, Ruby, PHP, .NET, Docker, git and the Claude Code, Codex, OpenCode and Cursor CLIs preinstalled, and a sandbox is cloned from a stopped named one to start every session from a prepared environment. enclo deploy extends the same model to a Linux server, Apple silicon Mac or Windows workstation you own over SSH with a restricted key. The documentation is candid about the boundaries: the macOS VM host process is not sandboxed, the macOS build is ad-hoc signed and not notarized, outbound internet is open by default with no egress allowlist, any process of your own user can reach the daemon, and cloning copies a stopped sandbox's disk rather than forking live memory. There is no hosted service, no snapshots of memory, no GPU and no SDK beyond the CLI and MCP tools. The repository was created on 26 November 2026, has one star and published three releases between 3 and 5 December, so treat it as an early but actively developed local tool.",
+    keyFeatures: [
+      "libkrun microVM per sandbox on your own Mac, Linux or Windows machine",
+      "Nine MCP tools for Claude Code, Codex and other stdio MCP clients",
+      "enclo setup registers the MCP server with Claude Code and Codex",
+      "Wolfi base image with languages, Docker and four coding-agent CLIs preinstalled",
+      "About 0.25 s cold command and 5 ms warm command on Apple silicon",
+      "Outbound network blocked to loopback, private ranges and cloud metadata, or disabled per sandbox",
+      "No host directories mounted; explicit push and pull for files",
+      "Named base sandboxes cloned from a stopped disk",
+      "Custom public OCI images as the guest",
+      "enclo deploy installs onto remote Linux, macOS or Windows hosts over SSH",
+      "MIT license, installed by script or Homebrew",
+      "Known limits: Apple silicon only on macOS, no egress allowlist, 15-minute idle shutdown",
+    ],
+    sampleCode: {
+      language: "bash",
+      filename: "enclo-setup.sh",
+      code: `brew install nsttt/enclo/enclo
+
+# Register the MCP server with Claude Code and Codex
+enclo setup
+
+# Or run a command from a terminal
+enclo doctor
+enclo new --name scratch
+enclo exec scratch "uname -a"`,
+    },
+    openSource: true,
+    featured: false,
+    rating: 3.6,
+    status: "active",
+    alternatives: ["boxquell", "microsandbox", "docker-sandboxes", "apple-containerization"],
+    relatedGuideIds: [
+      "ai-agent-sandbox-guide",
+      "self-hosted-vs-cloud",
+      "how-to-build-agent-environment",
+    ],
+    createdAt: "2026-11-26",
+    updatedAt: "2026-12-05",
+  },
+  {
+    id: "boxfork",
+    slug: "boxfork",
+    name: "boxfork",
+    description:
+      "Apache-2.0 self-hosted sandbox service for agents: one Go binary turns a Linux machine into a gVisor-isolated sandbox API with snapshot and fork, warm pools, a whole NVIDIA GPU per sandbox, Python and TypeScript SDKs, a CLI and an MCP server.",
+    logo: "BF",
+    logoBg: "#0B1220",
+    logoTextColor: "#FDBA74",
+    website: "https://github.com/mvplab-ai/boxfork",
+    documentation: "https://github.com/mvplab-ai/boxfork/blob/main/docs/README.md",
+    github: "https://github.com/mvplab-ai/boxfork",
+    githubStars: 1,
+    productType: "open_source_tool",
+    categories: ["AI Agent Sandbox", "Self-hosted", "Code Execution"],
+    runtime: {
+      firecracker: false,
+      docker: true,
+      gvisor: true,
+      other: [
+        "The daemon drives the Docker Engine API (Podman also works on macOS), and each sandbox is a container that runs under gVisor (runsc) when it is installed",
+        "Without gVisor the sandboxes are plain containers, the daemon says so, and the README warns to run only trusted code in them",
+        "A small helper program inside each sandbox runs commands and moves files, started through the engine so that no network connection is opened into the sandbox",
+        "A GPU sandbox gets one whole NVIDIA GPU through the NVIDIA Container Toolkit, and the daemon checks that it sees only its own GPU",
+      ],
+    },
+    deployment: {
+      cloud: false,
+      selfHosted: true,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: true,
+      snapshot: true,
+      fork: true,
+      gpu: true,
+      desktop: false,
+      mobile: false,
+      browser: null,
+      egressControl: false,
+      autoSleep: null,
+      api: true,
+      sdk: true,
+      cli: true,
+      mcp: true,
+      webhook: null,
+    },
+    lifecycle: {
+      idleBilling: "idle_free",
+      pauseRetains: "none",
+      resumeTime:
+        "Pause and resume are documented as core functions with no latency figure; snapshots and forks keep files only, not running processes or memory",
+      sessionLimit:
+        "Timeouts are a core daemon function with no published maximum; an agent's sandboxes are removed when its MCP connection ends unless boxfork mcp is started with --keep",
+    },
+    sdkLanguages: ["Python", "TypeScript"],
+    pricing: {
+      model: ["Free Tier", "Open Source"],
+      freeTier: true,
+      pricingUrl: "https://github.com/mvplab-ai/boxfork",
+      verifiedAt: "2026-12-05",
+      costSummary:
+        "boxfork is Apache-2.0 software with no account, licence key or telemetry, and the README states the price is your own machine with no markup. There is no hosted service, so the cost is the Linux host or GPU instance you run it on.",
+      billingUnit: "your own hardware; no vendor meter",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "The README reports a 1.5 ms create from a warm pool and a 4 ms command after the first, and the guide says an unpooled start takes about a tenth of a second; these are medians from the author's slow, nested test machine",
+      maxVcpu:
+        "Set per sandbox with the cpus option; no maximum is published beyond the host's capacity",
+      maxRam:
+        "Set per sandbox with the memory_mb option; no maximum is published beyond the host's capacity",
+      storageLimit:
+        "Volumes have no size limit, and one model cache is shared by all sandboxes; a snapshot excludes /dev/shm and directories the image keeps in its own volume",
+      networkIsolation:
+        "Each sandbox runs under gVisor, which gives it a kernel of its own implemented as a program, so system calls go to that kernel and not to the host kernel; without runsc it is a plain container. Sandboxes sit on a bridge with inter-container communication disabled and without raw sockets, a sandbox created with network off gets no network mode at all and every function still works because the daemon reaches the helper through the engine, and no port is published into a sandbox. Host firewall rules block cloud metadata addresses such as 169.254.0.0/16 from the sandbox network. The security page lists the internet as a gap: a sandbox can reach it unless created with the network off, and no per-domain egress allowlist is documented. The daemon has one API key and every client sees all sandboxes.",
+      operatingSystems: [
+        "Daemon host: Linux with Docker and gVisor, tested by the author on Ubuntu 24.04 arm64, and Podman on macOS",
+        "Guest: any OCI image, for example python:3.12",
+      ],
+    },
+    overview:
+      "boxfork is a self-hosted alternative to E2B, Modal and Daytona aimed at teams that must keep code and data in their own network and builders who need a GPU inside the sandbox. One Go daemon with a single JSON state file drives Docker with gVisor on one Linux machine: you create a sandbox from an OCI image, run commands, move files, pause and resume, snapshot it and fork the snapshot into several copies that start with the same files, which is how an agent can try ten solutions in parallel or a training run can start many episodes from one state. Pools keep sandboxes pre-started so a create returns almost immediately. A sandbox that asks for gpu=1 receives a whole NVIDIA GPU and the daemon checks it sees no other, and an idle GPU can be released for others. The same HTTP API sits behind a Python SDK, a TypeScript SDK, a CLI, a stdio MCP server with nine tools and a toolkit that renders tool definitions for OpenAI-compatible, Anthropic and Gemini APIs. The project is unusually plain about its state. It is days old, with one star and no tagged release, and its own README says it has not run on an NVIDIA GPU, on x86_64 or on a cloud account, so no GPU claim is proven and the AWS and Google Cloud guides were not followed on a real account. It runs on one machine with no cluster support, cannot run Docker inside a sandbox, snapshots hold files but not processes or memory, and the isolation is only as strong as gVisor, falling back to plain containers if runsc is missing.",
+    keyFeatures: [
+      "One Go binary that turns a Linux machine into a sandbox service",
+      "gVisor isolation when runsc is installed, plain containers otherwise",
+      "Snapshot and fork of a sandbox's files into several copies",
+      "Warm pools that hand out pre-started sandboxes",
+      "gpu=1 allocates a whole NVIDIA GPU per sandbox with an ownership check",
+      "Idle GPU release and a shared model cache across sandboxes",
+      "Python and TypeScript SDKs, a CLI and an HTTP API",
+      "Stdio MCP server with nine tools and a toolkit for OpenAI, Anthropic and Gemini tool formats",
+      "Works with no network inside the sandbox",
+      "Apache-2.0 with no account, licence key or telemetry",
+      "Installer for a Linux host and guides for AWS and Google Cloud",
+      "Known limits: one machine, no Docker in the sandbox, files-only snapshots, GPU path unproven",
+    ],
+    sampleCode: {
+      language: "python",
+      filename: "boxfork_agent.py",
+      code: `from boxfork import Sandbox
+
+with Sandbox.create("python:3.12") as sbx:
+    sbx.files.write("/work/hello.py", "print('hello')")
+    print(sbx.run("python3 /work/hello.py").stdout)
+    copies = sbx.fork(3)  # three sandboxes that start with the same files`,
+    },
+    openSource: true,
+    featured: false,
+    rating: 3.2,
+    status: "beta",
+    alternatives: ["gvisor", "microsandbox", "e2b", "daytona"],
+    relatedGuideIds: [
+      "ai-agent-sandbox-guide",
+      "self-hosted-vs-cloud",
+      "firecracker-vs-docker-vs-gvisor",
+    ],
+    createdAt: "2026-12-05",
+    updatedAt: "2026-12-05",
+  },
+  {
+    id: "emberbox",
+    slug: "emberbox",
+    name: "Emberbox",
+    description:
+      "Dual MIT or Apache-2.0 single-binary Rust orchestrator that gives each browser-agent session its own Firecracker microVM running real Chrome, with about 5 ms snapshot restore, live noVNC co-piloting, an nftables per-session domain allowlist with Freeze-on-Ask approvals, and Playwright MCP plus a Control-Plane MCP.",
+    logo: "EB",
+    logoBg: "#0B1220",
+    logoTextColor: "#FB923C",
+    website: "https://github.com/NJannasch/emberbox",
+    documentation: "https://njannasch.dev/blog/emberbox-5ms-firecracker-chrome-microvms/",
+    github: "https://github.com/NJannasch/emberbox",
+    githubStars: 1,
+    productType: "open_source_tool",
+    categories: ["AI Agent Sandbox", "Browser Sandbox", "MicroVM", "Self-hosted"],
+    runtime: {
+      firecracker: true,
+      docker: false,
+      gvisor: false,
+      other: [
+        "Every session is a Firecracker microVM on a Linux x86_64 host with /dev/kvm, booting Linux 6.1 with real Google Chrome, noVNC and Playwright MCP",
+        "The orchestrator is one roughly 5 MiB Rust binary with no Docker, Kubernetes or Postgres, installed with a setup script on Debian, Ubuntu or Proxmox",
+        "Each microVM is attached to its own point-to-point /30 TAP device off the host LAN broadcast domain",
+        "Guests come from pluggable templates, a rootfs.ext4 plus a template.json, and the chrome template is the one that ships",
+      ],
+    },
+    deployment: {
+      cloud: false,
+      selfHosted: true,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: true,
+      snapshot: true,
+      fork: false,
+      gpu: false,
+      desktop: null,
+      mobile: false,
+      browser: true,
+      egressControl: true,
+      autoSleep: true,
+      api: true,
+      sdk: true,
+      cli: true,
+      mcp: true,
+      webhook: false,
+    },
+    lifecycle: {
+      idleBilling: "idle_free",
+      pauseRetains: "memory",
+      resumeTime:
+        "About 5.1 ms to restore a 2.5 GiB Chrome RAM and disk snapshot with demand paging, and about 5 ms to thaw an auto-frozen idle session, measured by the author on a Proxmox KVM host with 2 vCPU",
+      sessionLimit:
+        "No session limit is documented; emberbox serve --idle-freeze-min snapshots and stops idle microVMs automatically so that they use 0% CPU and no RAM until thawed",
+    },
+    sdkLanguages: ["Python", "Go"],
+    pricing: {
+      model: ["Free Tier", "Open Source"],
+      freeTier: true,
+      pricingUrl: "https://github.com/NJannasch/emberbox",
+      verifiedAt: "2026-12-05",
+      costSummary:
+        "Emberbox is dual-licensed under MIT or Apache-2.0, runs on a Linux x86_64 host you provide with /dev/kvm, and has no hosted service, account or price. The only cost is the bare-metal, Proxmox or nested-virtualization host.",
+      billingUnit: "your own hardware; no vendor meter",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "About 3.5 s for a cold boot of Linux 6.1 with Chrome, noVNC and Playwright MCP, and about 5.1 ms for a snapshot restore, measured by the author on a Proxmox KVM host with 2 vCPU and 2.5 GiB of RAM",
+      maxVcpu: "Not published; the benchmark host used 2 vCPU",
+      maxRam: "Not published; the benchmark session used 2.5 GiB",
+      storageLimit: "Not published; guests use a rootfs.ext4 image per template",
+      networkIsolation:
+        "Each microVM is a Firecracker guest on its own point-to-point /30 TAP device, and host nftables drops all WAN, LAN, DNS and host traffic except the session's built-in domain-allowlist proxy, with anti-SSRF rules blocking private, RFC 1918 and CGNAT addresses. With Freeze-on-Ask on, a request to an unknown domain is held until a person or a separate triage agent approves or denies it over REST, server-sent events or MCP. API routes need a bearer token, and a session's downloads can be audited out of band with a debugfs diff.",
+      operatingSystems: [
+        "Host: Linux x86_64 with /dev/kvm, nftables, iproute2 and e2fsprogs",
+        "Guest: Linux 6.1 with Google Chrome from the chrome template",
+      ],
+    },
+    overview:
+      "Emberbox is a self-hosted answer to the choice browser-agent builders face between running Chrome on their own desktop, one prompt injection away from every cookie they own, and renting a cloud browser that shares a kernel and forgets logins on every restart. It runs each agent session in its own Firecracker microVM with real Chrome and streams it over noVNC, so a person can watch the agent and take over the mouse for a login, two-factor prompt or CAPTCHA, then snapshot the logged-in RAM and disk state and restore it in about 5 ms on the next run. Network policy lives on the host: nftables drops everything except a per-session allowlist proxy, and Freeze-on-Ask pauses unknown domains until a human or a triage agent approves. Each session exposes Playwright MCP with 25 browser tools, and Emberbox itself exposes an 11-tool Control-Plane MCP over stdio or HTTP, plus Python and Go clients and a REST and SSE API. The edges are those of a one-person homelab project published on 5 December 2026: one star, a v0.4.0 release, a Linux x86_64 host with /dev/kvm as the only supported platform, a single shipped template, no hosted option, no documented resource caps, and benchmarks measured only on the author's Proxmox VM. It is a browser sandbox rather than a general code-execution service, with no fork, GPU or shell-first API.",
+    keyFeatures: [
+      "Firecracker microVM with real Google Chrome per agent session",
+      "About 5.1 ms snapshot restore of full RAM and disk, vendor measured",
+      "Live noVNC view with human takeover for logins, 2FA and CAPTCHAs",
+      "Host nftables per-session domain allowlist with anti-SSRF blocking",
+      "Freeze-on-Ask: unknown domains held for human or AI-triage approval",
+      "Auto-freeze of idle sessions to 0% CPU and no RAM",
+      "Playwright MCP with 25 browser tools inside each microVM",
+      "Eleven-tool Control-Plane MCP over stdio or HTTP",
+      "REST and SSE API with bearer-token auth, plus Python and Go clients",
+      "Single roughly 5 MiB Rust binary with no Docker or Kubernetes",
+      "Pluggable templates built from a rootfs.ext4 and template.json",
+      "Known limits: Linux x86_64 with /dev/kvm only, one shipped template, no fork or GPU",
+    ],
+    sampleCode: {
+      language: "python",
+      filename: "emberbox_session.py",
+      code: `from emberbox import EmberboxClient
+
+client = EmberboxClient("http://127.0.0.1:18085", token="...")
+
+with client.session("linkedin", allow=["*.linkedin.com", "*.licdn.com"], ask_mode=True) as box:
+    box.on_domain_request(lambda req: "allow_once" if req.host.endswith(".licdn.com") else "deny")
+    print("Watch / log in:", box.vnc_url)
+    print("Playwright MCP:", box.mcp_url)
+    box.snapshot("logged-in")  # about 5 ms restore next run`,
+    },
+    openSource: true,
+    featured: false,
+    rating: 3.4,
+    status: "beta",
+    alternatives: ["browserbase", "firecracker", "kido", "e2b"],
+    relatedGuideIds: [
+      "ai-agent-sandbox-guide",
+      "egress-and-credential-isolation",
+      "firecracker-vs-docker-vs-gvisor",
+    ],
+    createdAt: "2026-12-05",
+    updatedAt: "2026-12-05",
+  },
+  {
+    id: "gvx",
+    slug: "gvx",
+    name: "GVX",
+    description:
+      "Apache-2.0 Go runtime that runs unmodified Linux containers and ELF64 binaries inside one unprivileged process on macOS, Windows, Linux and Android, serving system calls from a memory-safe gVisor-derived kernel, with a standalone rungvx CLI, an embeddable Go SDK, host lockdown and live checkpoint and restore.",
+    logo: "GV",
+    logoBg: "#0B1220",
+    logoTextColor: "#93C5FD",
+    website: "https://github.com/gfire-sigs/gvx",
+    documentation: "https://github.com/gfire-sigs/gvx/blob/main/docs/cli.md",
+    github: "https://github.com/gfire-sigs/gvx",
+    githubStars: 73,
+    productType: "runtime_engine",
+    categories: ["Code Execution", "Self-hosted"],
+    runtime: {
+      firecracker: false,
+      docker: false,
+      gvisor: true,
+      other: [
+        "A Go kernel derived from gVisor serves Linux system calls to guest code that runs directly on the host CPU; the project tracks weekly gVisor releases with an audited diff under 5%",
+        "Three backends: hvf on Apple silicon macOS through Hypervisor.framework, whpx on Windows through the Windows Hypervisor Platform, and systrap with isolated stub processes on Linux, Android and opt-in Windows",
+        "Each sandbox is one process with no persistent Linux VM, kernel driver or background daemon, and it is locked down before guest entry with macOS Seatbelt, Windows restricted tokens and job objects, or Linux Landlock and seccomp",
+        "OCI images are compiled in memory to cached EROFS layers, and volumes are single journaled ext4lite files",
+      ],
+    },
+    deployment: {
+      cloud: false,
+      selfHosted: true,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: true,
+      snapshot: true,
+      fork: false,
+      gpu: null,
+      desktop: false,
+      mobile: true,
+      browser: null,
+      egressControl: true,
+      autoSleep: false,
+      api: true,
+      sdk: true,
+      cli: true,
+      mcp: false,
+      webhook: false,
+    },
+    lifecycle: {
+      idleBilling: "idle_free",
+      pauseRetains: "memory",
+      resumeTime:
+        "No resume latency is published; rungvx checkpoint and restore stop and restore a live sandbox in a new process over the gvx-ctrl/2 control protocol",
+      sessionLimit:
+        "No session limit is documented; a sandbox lives as long as its host process, and the SDK requires an explicit Close to release hypervisor partitions",
+    },
+    sdkLanguages: ["Go"],
+    pricing: {
+      model: ["Free Tier", "Open Source"],
+      freeTier: true,
+      pricingUrl: "https://github.com/gfire-sigs/gvx",
+      verifiedAt: "2026-12-05",
+      costSummary:
+        "GVX is Apache-2.0 software distributed as signed release archives and a Go module, with no hosted service, account or price; it runs on the machine you already have.",
+      billingUnit: "your own hardware; no vendor meter",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "No boot latency is published; continuously measured micro-benchmarks are kept on the bench-results branch",
+      maxVcpu:
+        "Not published; resources are set per sandbox through the CLI and SDK and can be updated live",
+      maxRam:
+        "Not published; resources are set per sandbox through the CLI and SDK and can be updated live",
+      storageLimit:
+        "Not published; persistent state lives in single-file journaled ext4lite volumes and host bind mounts anchored to a pinned directory handle that blocks symlink escape",
+      networkIsolation:
+        "Guest code runs on the host CPU under a userspace Go kernel, with hardware page tables as the boundary on macOS and Windows hypervisor backends, and seccomp plus host lockdown on Linux and Android. The docs state that the Windows systrap backend serves trusted workloads only. Networking is driverless, with outbound NAT, NAT firewall policies, loopback port forwarding and an in-memory WireGuard tunnel, and bind mounts cannot escape through symlinks. Guest binaries must match the host CPU architecture, and loadable kernel modules, eBPF, io_uring and nftables are unsupported.",
+      operatingSystems: [
+        "Host: macOS on Apple silicon, Windows 10 2004+ or Windows 11 24H2 on amd64 and arm64, Linux amd64 and arm64, Android arm64",
+        "Guest: unmodified Linux containers and ELF64 binaries of the host's CPU architecture, including docker:dind and k3s",
+      ],
+    },
+    overview:
+      "GVX is a runtime rather than a hosted sandbox: it brings a gVisor-style userspace Linux kernel to hosts that cannot run gVisor natively. Guest machine code executes directly on the host CPU while a memory-safe Go kernel derived from gVisor answers its system calls, so unmodified OCI images, docker:dind and single- or multi-node k3s run on Apple silicon macOS, Windows, Linux and Android without a Linux VM, a kernel driver, a daemon or root. Before guest entry each sandbox process is confined by the host's own mechanism, Seatbelt, restricted tokens with job objects, or Landlock and seccomp. It ships as a rungvx CLI with checkpoint and restore, volumes, port forwarding and WireGuard, and as an embeddable pure-Go SDK whose README example runs untrusted Linux code in process, which is the part that matters for agent builders who want a local execution layer on a developer laptop or phone. Releases carry SHA-256 sums and Sigstore attestations. It is a general container runtime that happens to be a sandbox, and the README never mentions AI agents, so there is no MCP server, no REST service and no tenancy model. The limits are explicit: guests must match the host architecture, eBPF, io_uring and kernel modules are missing, PostgreSQL and SQLite lack CI coverage, and on Windows the systrap backend is for trusted workloads only. It is distinct from the existing gVisor entry because it is a separate project that tracks gVisor upstream and targets desktop and mobile hosts, and with 73 stars and 30 tagged releases since its October 2026 start it is still early.",
+    keyFeatures: [
+      "Runs unmodified Linux containers and ELF64 binaries in one unprivileged process",
+      "gVisor-derived memory-safe Go kernel serves the system calls",
+      "hvf, whpx and systrap backends for macOS, Windows, Linux and Android",
+      "No persistent VM, kernel driver, daemon or root required",
+      "Host lockdown by Seatbelt, restricted tokens or Landlock and seccomp",
+      "Embeddable pure-Go SDK for executing untrusted Linux code in process",
+      "rungvx CLI with live checkpoint and restore over gvx-ctrl/2",
+      "Driverless NAT, port forwarding and in-memory WireGuard networking",
+      "Runs docker:dind and single- or multi-node k3s in CI-verified recipes",
+      "Android AAR for arm64 apps",
+      "Signed release archives with SHA-256 sums and Sigstore attestation",
+      "Known limits: same-architecture guests, no eBPF or io_uring, Windows systrap trusted-only",
+    ],
+    sampleCode: {
+      language: "bash",
+      filename: "gvx-quickstart.sh",
+      code: `rungvx run alpine:3.20 uname -a
+
+# Checkpoint a running sandbox and restore it in a new process
+mkdir -p ./snap
+rungvx run -S ./ctrl.sock -checkpoint-dir ./snap alpine:3.20 sh -c "sleep 300"
+# In a second terminal:
+rungvx checkpoint -S ./ctrl.sock -checkpoint-dir ./snap
+rungvx restore -checkpoint-dir ./snap`,
+    },
+    openSource: true,
+    featured: false,
+    rating: 3.5,
+    status: "active",
+    alternatives: ["gvisor", "bubblewrap", "microsandbox", "apple-containerization"],
+    relatedGuideIds: [
+      "sandbox-escapes-guide",
+      "firecracker-vs-docker-vs-gvisor",
+      "self-hosted-vs-cloud",
+    ],
+    createdAt: "2026-10-20",
     updatedAt: "2026-12-05",
   },
 ];
