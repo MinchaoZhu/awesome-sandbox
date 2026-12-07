@@ -22916,4 +22916,250 @@ curl -s -X POST "$API/agent-1/checkpoint" -H "$AUTH" \\
     createdAt: "2026-12-07",
     updatedAt: "2026-12-07",
   },
+  {
+    id: "dory",
+    slug: "dory",
+    name: "Dory",
+    description:
+      "Persistent Debian 13 computers for AI agents with root, Docker and a Chromium desktop, billed per second against a monthly cap, where pause writes memory to disk and resume brings running processes and windows back.",
+    logo: "DO",
+    logoBg: "#0B1220",
+    logoTextColor: "#FBCFE8",
+    website: "https://dory.run/",
+    documentation: "https://dory.run/docs/",
+    productType: "commercial_saas",
+    categories: ["AI Agent Sandbox", "Cloud Computer", "Desktop Sandbox"],
+    runtime: {
+      firecracker: null,
+      docker: true,
+      gvisor: null,
+      other: [
+        "Each computer is its own Debian 13 virtual machine with root inside it, so Docker and Compose run directly",
+        "A Chromium desktop is streamed over RFB for noVNC clients and driven through computer-use APIs or Playwright and Puppeteer over CDP",
+        "Pause writes memory to disk so processes and open windows come back; stop keeps the disk and discards memory",
+        "Public inbound access runs through HTTPS previews, bounded hooks and SSH over port 443 rather than raw guest ports",
+        "Egress is open, allowlist or none, set per computer through a network-policy endpoint",
+      ],
+    },
+    deployment: {
+      cloud: true,
+      selfHosted: false,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: true,
+      snapshot: true,
+      fork: false,
+      gpu: false,
+      desktop: true,
+      mobile: false,
+      browser: true,
+      egressControl: true,
+      autoSleep: true,
+      api: true,
+      sdk: true,
+      cli: true,
+      mcp: true,
+      webhook: true,
+    },
+    lifecycle: {
+      idleBilling: "idle_free",
+      pauseRetains: "memory",
+      resumeTime:
+        "Creating, starting and resuming boot or restore a whole virtual machine; creation takes tens of seconds and a resume restores the saved memory rather than a live forked process",
+      sessionLimit:
+        "Until deleted. An optional run timer defaults to 3,600 seconds and can pause or stop the computer when it expires; paused memory ages out after 30 days with seven days' notice",
+    },
+    sdkLanguages: ["Python", "TypeScript"],
+    pricing: {
+      model: ["Pay as you go"],
+      freeTier: true,
+      pricingUrl: "https://dory.run/docs/pricing/",
+      verifiedAt: "2026-12-07",
+      costSummary:
+        "On-demand compute is billed per second against a calendar-month cap: ac-2 (2 shared vCPU, 4 GB, 40 GB) is 5 micro-USD a second, $0.018 an hour, capped at $9.00; ac-4 is $0.036 an hour and $17.40 a month; ac-8 $0.072 and $33.00; ac-16 $0.144 and $59.40; ac-32 $0.288 and $118.80; and ac-64 $0.576 and $237.60. A paused or stopped computer keeps its disk and saved memory at $0.05 per GB-month inside the cap, and the cap covers compute plus the computer's own storage. Always-on mode spreads the cap over 730 hours instead. Snapshot and private-image storage beyond 10 GB per account and outbound traffic beyond 100 GB per account per month are billed outside the cap at $0.05 and $0.02 per GB. Eligible accounts get $3 of trial credit once after email verification, paid credit is topped up with PayPal in $20 to $100 payments, and starting a computer needs at least $1 available or one hour of projected spend.",
+      billingUnit: "per second of running time, with a monthly cap per computer",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "Tens of seconds to create, start or resume a computer, stated in the vendor's honest-limits page rather than given as a benchmark",
+      maxVcpu: "2, 4, 8, 16, 32 or 64 shared vCPU per computer",
+      maxRam: "4, 8, 16, 32, 64 or 128 GB per computer",
+      storageLimit:
+        "40 to 1,280 GB disk by size at creation; resizing changes CPU and RAM only, so the disk keeps its original capacity",
+      networkIsolation:
+        "The boundary is the virtual machine, with root confined to the guest. Egress is an explicit open, allowlist or none policy, applied atomically within about 15 seconds, and platform exclusions always block mail ports, mining pools, private ranges and IPv6; the allowlist takes up to 64 hostnames or IPv4 CIDRs and rejects IPv6. No raw TCP or UDP ports are public: inbound HTTPS goes through previews, hooks and an SSH tunnel on port 443. The gateway decrypts data-API traffic, and the vendor documents what it can and cannot see rather than claiming an audit certification.",
+      operatingSystems: [
+        "Guest: Debian 13 with Docker, Compose and Chromium, Linux only, with no nested virtualization and no GPU yet",
+        "Host: Dory's cloud, with sign-up limited to businesses and developers outside the EU and UK at launch",
+      ],
+    },
+    overview:
+      "Dory's product is deliberately boring in the way infrastructure should be: a Debian 13 virtual machine with root, Docker, SSH, a Chromium desktop and an HTTPS API, priced per second with a monthly cap so a runaway agent cannot produce an unbounded bill. The interesting decisions are about state. Pause writes memory to disk, so an agent's processes and open windows resume where they were, and stop keeps only the disk; on-demand billing ignores compute while paused and charges $0.05 per GB-month for what is stored, inside the same cap. The API surface covers exec with NDJSON output, a PTY WebSocket, the desktop over RFB, CDP for Playwright and Puppeteer, previews, share links, hooks, snapshots and private images, and the console and hosted MCP at api.dory.run/mcp call the same API as the Python and TypeScript SDKs and the cec CLI. What is missing is documented as plainly as what exists: no service-level agreement and no audit certification, no GPU yet, no nested virtualization or Android emulator, no live fork of a running computer and no templates with programs already running, large sizes reserved for the top trust tier, and sign-up closed in the EU and UK at launch. Chromium ships instead of Chrome because Chrome's terms forbid redistribution. Read the honest-limits page before designing around it; it is unusually direct about the gaps, and the pricing page states the caps and the outside-cap storage and egress rates that make the per-second rate meaningful.",
+    keyFeatures: [
+      "Full Debian 13 VM with root, Docker and Compose",
+      "Chromium desktop over RFB, plus computer use and CDP",
+      "Pause keeps memory, processes and open windows",
+      "Per-second billing from $0.018 an hour for ac-2",
+      "Monthly cap per computer, covering compute and its own storage",
+      "$0.05 per GB-month for paused disk and memory inside the cap",
+      "SSH including VS Code Remote, working over port 443",
+      "HTTPS previews, revocable share links and inbound hooks",
+      "Hosted MCP at api.dory.run/mcp with API-key or OAuth auth",
+      "Python and TypeScript SDKs and the cec CLI",
+      "Egress modes open, allowlist or none, changed live",
+      "No SLA, no audit certification, no GPU and no live fork",
+    ],
+    sampleCode: {
+      language: "python",
+      filename: "dory_agent.py",
+      code: `from dory import Client
+
+with Client() as client:  # reads DORY_API_KEY
+    computer = client.computers.create(size="ac-2")
+    print(computer.exec("python3 -V").stdout)
+    print(computer.exec("docker compose up -d").stdout)
+
+    computer.pause()   # keeps memory and disk; compute billing stops
+    computer.resume()  # processes and windows come back
+    computer.delete()`,
+    },
+    openSource: false,
+    featured: false,
+    rating: 4,
+    status: "active",
+    alternatives: ["e2b", "daytona", "fly-machines", "railway-sandboxes"],
+    relatedGuideIds: [
+      "ai-agent-sandbox-guide",
+      "desktop-environments-guide",
+      "idle-bill-guide",
+      "egress-and-credential-isolation",
+    ],
+    createdAt: "2026-11-11",
+    updatedAt: "2026-12-07",
+  },
+  {
+    id: "zerops-box",
+    slug: "zerops-box",
+    name: "Zerops Box",
+    description:
+      "Beta Zerops service that runs Firecracker microVM sandboxes inside a Box Workspace, a managed VM in your Zerops project, with park and wake that keeps memory, fork and snapshot, memory-safe secrets proxying and no per-sandbox charge.",
+    logo: "ZB",
+    logoBg: "#0B1220",
+    logoTextColor: "#BBF7D0",
+    website: "https://zerops.io/box",
+    documentation: "https://docs.zerops.io/zbox/overview",
+    productType: "commercial_saas",
+    categories: ["AI Agent Sandbox", "MicroVM", "Cloud Computer"],
+    runtime: {
+      firecracker: true,
+      docker: false,
+      gvisor: false,
+      other: [
+        "Every sandbox is its own Firecracker microVM with a separate Linux kernel, memory, disk and network; the code runs as root inside the guest but cannot reach the workspace or other sandboxes",
+        "Sandboxes live in a Box Workspace (zbox@1), one managed VM per project that runs the orchestrator, serves the HTTP API on port 8080 and sandbox ingress on port 8081",
+        "Bases are pulled from a registry or URL or built from a Dockerfile on the workspace; a warm template keeps a booted memory snapshot so new sandboxes resume instead of booting",
+        "Docker inside a sandbox is documented as coming soon; a container image can still be used as the base",
+        "Workspace data, including bases, disks and memory images of parked sandboxes, sits on a LUKS2-encrypted data disk",
+      ],
+    },
+    deployment: {
+      cloud: true,
+      selfHosted: false,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: true,
+      snapshot: true,
+      fork: true,
+      gpu: false,
+      desktop: false,
+      mobile: false,
+      browser: null,
+      egressControl: true,
+      autoSleep: true,
+      api: true,
+      sdk: null,
+      cli: true,
+      mcp: true,
+      webhook: true,
+    },
+    lifecycle: {
+      idleBilling: "wall_clock",
+      pauseRetains: "memory",
+      resumeTime:
+        "Waking resumes from the saved memory image by default, through an implicit wake on exec, shell, SSH, file or port access; park with --no-memory gives a cold boot instead",
+      sessionLimit:
+        "Until removed or the absolute TTL archives it; an idle TTL parks a running sandbox with its memory, and parked sandboxes have no idle deadline",
+    },
+    pricing: {
+      model: ["Pay as you go"],
+      freeTier: false,
+      pricingUrl: "https://docs.zerops.io/zbox/pricing",
+      verifiedAt: "2026-12-07",
+      costSummary:
+        "Zerops Box has no price of its own: you pay for the Box Workspace service at ordinary Zerops resource rates. Shared CPU is $0.60 per core per 30 days and dedicated CPU $6.00, RAM is $0.75 per 0.25 GB per 30 days and disk $0.05 per 0.5 GB per 30 days, billed by the minute and deducted hourly, whether or not sandboxes use the workspace. A project also needs a core plan: a free Lightweight Core, or the $10-a-month Serious Core with more build time, backup storage and egress. Sandboxes, bases, templates, snapshots, forks, integrations and webhooks cost nothing extra; they consume the workspace's CPU, RAM and disk, so capacity comes from resizing the workspace or parking sandboxes. A stopped workspace stops billing CPU and RAM but keeps billing its disk.",
+      billingUnit: "the workspace VM's CPU, RAM and disk, billed per minute",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "Not stated as a time. A sandbox created from a warm template resumes from its memory snapshot instead of booting, and a wake reports whether it resumed or cold-booted",
+      maxVcpu:
+        "Set per sandbox from 1 vCPU up to the workspace's core count; the workspace itself is a fixed-size VM (2 to 24 cores) that never autoscales and restarts on resize",
+      maxRam:
+        "Set per sandbox from 64 MiB in 16 MiB steps, limited by the workspace's RAM (default 4 GiB, technical maximum 48 GiB); new sandboxes default to 512 MiB",
+      storageLimit:
+        "Per-sandbox disk set at creation, on a workspace data disk that can grow but never shrink; a stopped workspace still pays for the full disk",
+      networkIsolation:
+        "Each sandbox is a Firecracker microVM with its own kernel and an unprivileged process with memory limits on the workspace. In every network mode a sandbox is denied other sandboxes, its own workspace apart from the credentials proxy, link-local addresses and the node's internal addresses; the network mode picks internet, project network, both or airgapped, and egress rules narrow it further. Ports are closed until declared, then default to one-time tickets for the API key or a Zerops login. Credentials can stay outside the sandbox entirely: an integration or connector has the workspace proxy add the secret to outbound requests, while a secret delivered into the environment prevents the sandbox from being forked, snapshotted with memory or exported.",
+      operatingSystems: [
+        "Guest: any Linux base from a registry, URL or Dockerfile, with root inside the microVM",
+        "Host: Zerops' cloud, managed through the console at box.zerops.io, the zbox CLI or the HTTP API",
+      ],
+    },
+    overview:
+      "Zerops Box is the rare sandbox that is better understood as a deployment topology than as an API. Sandboxes are Firecracker microVMs, but they do not run on a shared fleet: they run inside a Box Workspace, a managed VM that you add to a Zerops project the way you would add a database. That workspace hosts the orchestrator and the API, and its CPU, RAM and disk are what you pay for, sized once and billed whether the sandboxes are busy or not. In exchange, the sandboxes come with the useful primitives: park and wake with memory so processes resume where they left off, fork into copies that keep running processes when the size matches, snapshots and restore, warm templates that skip the boot, lineages, and export or import as a single archive. Networking is thought through. A sandbox can reach the project's Postgres or another service in the default mode and is fenced from other sandboxes in every mode; ports are closed until declared; credentials can be proxied so the code never sees them, and a sandbox that receives a secret as a value loses the right to be forked or memory-snapshotted so the secret cannot spread. The limits are honest and documented: the product is in beta, Docker inside a sandbox is not there yet, the workspace is fixed-size and every resize restarts it, Zerops does not back up the workspace, and one API key holds full authority over it, with scoped tokens as the mitigation. For a team already running Postgres and services on Zerops, the appeal is that the sandbox shares a private network and a bill with the rest of the stack; a team that wants elastic capacity per sandbox will find the fixed workspace the wrong shape.",
+    keyFeatures: [
+      "One Firecracker microVM per sandbox with its own kernel",
+      "Box Workspace as a managed service in your Zerops project",
+      "Park and wake with memory, resuming running processes",
+      "Fork copies with running processes, snapshots and restore",
+      "Warm templates that resume instead of booting",
+      "No per-sandbox charge; pay for the workspace's resources",
+      "Credentials proxy and connectors for Claude Code, GitHub and Codex",
+      "Network modes including airgapped, with egress rules",
+      "Ports closed until declared, with ticket-based access",
+      "SSH, VS Code and JetBrains through the workspace",
+      "zbox CLI, HTTP API and an MCP server",
+      "Beta: no Docker inside sandboxes yet, and a fixed-size workspace",
+    ],
+    sampleCode: {
+      language: "bash",
+      filename: "zbox-sandbox.sh",
+      code: `# Inside a Zerops project with a Box Workspace service
+zbox new app --base python --cpus 2 --memory 2g --disk 20g
+zbox exec app -- python3 -c 'print("hello")'
+
+zbox park app              # keeps a memory image; wake resumes processes
+zbox fork app --count 3    # children continue from the current state
+zbox wake app
+
+zbox ssh app               # SSH through the workspace`,
+    },
+    openSource: false,
+    featured: false,
+    rating: 3.8,
+    status: "beta",
+    alternatives: ["e2b", "daytona", "fly-machines", "railway-sandboxes"],
+    relatedGuideIds: [
+      "ai-agent-sandbox-guide",
+      "firecracker-vs-docker-vs-gvisor",
+      "egress-and-credential-isolation",
+      "idle-bill-guide",
+    ],
+    createdAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+  },
 ];
