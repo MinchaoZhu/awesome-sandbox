@@ -22405,4 +22405,264 @@ osmates vm stop scratch  # the sandbox clone is deleted`,
     createdAt: "2026-10-08",
     updatedAt: "2026-12-07",
   },
+  {
+    id: "open-daytona",
+    slug: "open-daytona",
+    name: "open-daytona",
+    description:
+      "Apache-2.0 pool of rootless gVisor sandboxes for agent RL that turns ordinary Slurm jobs into capacity and serves the unmodified Daytona Python SDK protocols, with CPU admission, shared image cache and optional NVIDIA GPU nodes.",
+    logo: "OD",
+    logoBg: "#0B1220",
+    logoTextColor: "#A7F3D0",
+    website: "https://zhifei.li/open-daytona/",
+    documentation: "https://github.com/andylizf/open-daytona/blob/main/docs/quickstart.md",
+    github: "https://github.com/andylizf/open-daytona",
+    githubStars: 294,
+    productType: "open_source_tool",
+    categories: ["Self-hosted", "AI Agent Sandbox", "Code Sandbox"],
+    runtime: {
+      firecracker: false,
+      docker: false,
+      gvisor: true,
+      other: [
+        "The node daemon re-executes itself under unshare -Ur and runs gVisor's runsc as root of its own user namespace, so no setuid helper, subuid range or delegated cgroup is needed, only unprivileged user namespaces",
+        "Pilot jobs turn ordinary Slurm allocations into capacity; one gateway places each create on the least-loaded node and prefers a node that already has the image",
+        "CPU nodes for most sandboxes and NVIDIA GPU nodes for GPU requests through gVisor's nvproxy, with all of a sandbox's GPUs on one node",
+        "Each sandbox gets its own network stack, a disk cap that returns ENOSPC inside it, and a memory limit that kills the largest process with exit code 137",
+        "Dockerfiles are built once per pool into a shared image cache; there is no Docker daemon and no Docker-in-Docker",
+      ],
+    },
+    deployment: {
+      cloud: false,
+      selfHosted: true,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: true,
+      snapshot: false,
+      fork: false,
+      gpu: true,
+      desktop: false,
+      mobile: false,
+      browser: null,
+      egressControl: null,
+      autoSleep: false,
+      api: true,
+      sdk: true,
+      cli: true,
+      mcp: false,
+      webhook: false,
+    },
+    lifecycle: {
+      idleBilling: "idle_free",
+      pauseRetains: "none",
+      resumeTime:
+        "No pause or resume is offered; a sandbox is created from an image and deleted by the client, and creates beyond the pool's CPU capacity wait in a FIFO queue",
+      sessionLimit:
+        "Until the client deletes it; the gateway runs at most one sandbox per 0.8 core by default and queues further creates",
+    },
+    sdkLanguages: ["Python"],
+    pricing: {
+      model: ["Open Source"],
+      freeTier: true,
+      pricingUrl: "https://github.com/andylizf/open-daytona",
+      verifiedAt: "2026-12-07",
+      costSummary:
+        "Apache-2.0 software with no hosted service, account or price: a pool runs on a Slurm cluster and hardware you already operate. The README publishes no plan, rate card or paid edition, and the reference benchmarks were run on the author's own cluster, so the absence of a vendor charge is a property of the licence rather than a price list.",
+      billingUnit: "your own Slurm cluster",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "4.0 s median from create to a ready sandbox when starting 1,536 sandboxes at once, against 32.1 s on Daytona's hosted service; 0.070 s median command round trip with CPU admission, against 0.156 s, all measured by the author on his own cluster",
+      maxVcpu:
+        "Not fixed per sandbox; CPU is a set of pinned cores and the pool admits at most one running sandbox per 0.8 core by default",
+      maxRam:
+        "Host memory minus 10% by default for open-daytona up, configurable with --mem-gb; the limit is polled and can overshoot",
+      storageLimit:
+        "A per-sandbox disk cap enforced with ENOSPC inside the guest, node-local disk of tens of GB per node, and a shared image cache for the pool",
+      networkIsolation:
+        "Guest system calls are served by gVisor running as root of an unprivileged user namespace, and each sandbox gets its own network stack. Hosts need only unprivileged user namespaces; there is no root, Docker daemon or setuid helper. Known gaps: no inbound ports, no Docker-in-Docker, no CPU quota beyond core pinning, a polled memory limit, and one gateway over plain HTTP that should sit on a trusted network.",
+      operatingSystems: [
+        "Host: Linux x86_64 or aarch64 with unprivileged user namespaces, Python 3.9+, and Slurm plus shared storage for a multi-node pool",
+        "Guest: any Docker/OCI image, built once per pool into a shared cache",
+        "GPU: NVIDIA nodes only, through gVisor nvproxy, with no stop and start",
+      ],
+    },
+    overview:
+      "open-daytona asks a narrow question: if a lab already owns a Slurm cluster, why rent agent sandboxes by the hour? The answer is a pool built from three pieces. A node daemon runs inside an ordinary Slurm pilot job, re-executes itself under unshare -Ur, and starts gVisor sandboxes as root of a user namespace, so the nodes need no root, no Docker and none of the subuid or cgroup setup rootless Docker depends on. A gateway speaks both protocols of the official Daytona Python SDK, 0.x and 2.x, plus its own /v1 API, a standard-library client and an asyncio adapter for RL harnesses, so an existing rollout worker points DAYTONA_V2_API_URL at the gateway and keeps its code. A shared image cache and FIFO admission at 0.8 core per sandbox complete the pool. The author replayed the same 1,536 recorded terminal-agent episodes on this pool and on Daytona's hosted service and reports a 0.070 s median command round trip against 0.156 s, and 4.0 s to a ready sandbox against 32.1 s. Treat those numbers as the author's own measurements on his own hardware, not an independent benchmark. The documented gaps matter for adoption: no inbound ports, so no preview links; no Docker-in-Docker; GPU only through NVIDIA nvproxy with no stop and start; polling rather than a cgroup memory limit; CPU limited by core pinning with no quota; and one plain-HTTP gateway. Some Daytona SDK setters are accepted but not applied. It is Apache-2.0, not affiliated with Daytona Platforms, and with 294 stars in its first week it is early but unusually well documented.",
+    keyFeatures: [
+      "Turns ordinary Slurm jobs into agent-sandbox capacity with pilot jobs",
+      "Rootless gVisor via unshare -Ur, with no root, Docker or setuid helper",
+      "Serves the unmodified Daytona Python SDK 0.x and 2.x protocols",
+      "Own /v1 HTTP API, standard-library client and asyncio RL adapter",
+      "FIFO CPU admission at 0.8 core per sandbox by default",
+      "One gateway places creates by node load and cached image",
+      "Shared image cache built once per pool from Dockerfiles",
+      "CPU and NVIDIA GPU nodes, GPU through gVisor nvproxy",
+      "Per-sandbox network stack, disk cap and polled memory limit",
+      "Author-measured 0.070 s median command round trip vs 0.156 s on Daytona",
+      "Known gaps: no inbound ports, no Docker-in-Docker, no GPU stop/start",
+      "Apache-2.0, not affiliated with Daytona Platforms, Inc.",
+    ],
+    sampleCode: {
+      language: "bash",
+      filename: "open-daytona-quickstart.sh",
+      code: `# One node, or inside a Slurm allocation
+pip install open-daytona
+open-daytona up                 # prints DAYTONA_API_URL and DAYTONA_API_KEY
+eval "$(open-daytona env)"
+
+# The unmodified Daytona SDK talks to the pool
+python3 -c 'from daytona import Daytona; s = Daytona().v2.create("python:3.12-slim"); print(s.exec("uname -a").stdout); s.delete()'
+
+open-daytona down`,
+    },
+    openSource: true,
+    featured: false,
+    rating: 3.5,
+    status: "beta",
+    alternatives: ["daytona", "e2b", "microsandbox"],
+    relatedGuideIds: [
+      "ai-agent-sandbox-guide",
+      "e2b-vs-daytona",
+      "firecracker-vs-docker-vs-gvisor",
+      "self-hosted-vs-cloud",
+    ],
+    createdAt: "2026-11-29",
+    updatedAt: "2026-12-07",
+  },
+  {
+    id: "microsoft-quicksand",
+    slug: "microsoft-quicksand",
+    name: "Microsoft Quicksand",
+    description:
+      "MIT Python package from Microsoft that boots hardware-isolated Linux VMs with bundled QEMU on macOS, Windows and Linux, running any Docker or OCI image without a Docker daemon or root, with network modes, host mounts, port forwards, desktop control and checkpoint and revert.",
+    logo: "QS",
+    logoBg: "#0B1220",
+    logoTextColor: "#BFDBFE",
+    website: "https://microsoft.github.io/quicksand/",
+    documentation: "https://microsoft.github.io/quicksand/",
+    github: "https://github.com/microsoft/quicksand",
+    githubStars: 446,
+    productType: "open_source_tool",
+    categories: ["AI Agent Sandbox", "Self-hosted", "Code Execution", "Desktop Sandbox"],
+    runtime: {
+      firecracker: false,
+      docker: false,
+      gvisor: false,
+      other: [
+        "Each sandbox is a Linux VM on the bundled QEMU with a shared guest kernel, accelerated by KVM on Linux, HVF on macOS or WHPX on Windows, with TCG as a fallback",
+        "Boots Docker and OCI images straight from Docker Hub, GHCR or any registry without Docker installed, including distroless and scratch images",
+        "Network modes NONE, MOUNTS_ONLY (default) and FULL, with port forwards in either direction and host directories shared over 9p or CIFS, hot-mount included",
+        "Prebuilt Alpine and Ubuntu images are bundled in the wheel, while the desktop, agent and computer-use images are multi-arch OCI images on GHCR",
+        "save, checkpoint and revert capture disk, or memory and disk, through qcow2 overlays",
+      ],
+    },
+    deployment: {
+      cloud: false,
+      selfHosted: true,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: true,
+      snapshot: true,
+      fork: false,
+      gpu: false,
+      desktop: true,
+      mobile: false,
+      browser: true,
+      egressControl: true,
+      autoSleep: false,
+      api: true,
+      sdk: true,
+      cli: true,
+      mcp: false,
+      webhook: false,
+    },
+    lifecycle: {
+      idleBilling: "idle_free",
+      pauseRetains: "memory",
+      resumeTime:
+        "checkpoint and revert take about 1-2 seconds and restore RAM and disk state; save writes disk changes in 1-5 seconds while the VM keeps running",
+      sessionLimit:
+        "Until the sandbox is stopped or deleted; save keeps a disk image you can load later, even on another machine, and checkpoint and revert stay within one VM",
+    },
+    sdkLanguages: ["Python"],
+    pricing: {
+      model: ["Free Tier", "Open Source"],
+      freeTier: true,
+      pricingUrl: "https://github.com/microsoft/quicksand",
+      verifiedAt: "2026-12-07",
+      costSummary:
+        "MIT and installable from PyPI as quick-sandbox, with bundled QEMU and a shared guest kernel: there is no account, hosted service or rate card, and a sandbox costs the machine it runs on. The Alpine and Ubuntu sandbox packages ship their disk images inside the wheel, and the larger desktop, agent and computer-use images are pulled from GHCR. The vendor publishes no paid edition, so the absence of a charge is a licence property rather than a price list.",
+      billingUnit: "your own machine",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "0.37 s p50 and 0.45 s p95 for Alpine, 0.88 s p50 for Ubuntu on an Apple M3 Max with HVF; an OCI image takes about 1.8 s cold and 0.6 s warm; TCG is 10-50x slower",
+      maxVcpu: "Set per sandbox with cpus=; the default is 1",
+      maxRam:
+        "Set per sandbox with memory=; the default is 512M, plus about 50-100 MB for the QEMU process",
+      storageLimit:
+        "A writable layer over the shared base disk, expandable with disk_size and capped only by host disk; saves are directories of disk changes",
+      networkIsolation:
+        "Sandboxes are network-isolated by default: NONE or MOUNTS_ONLY, with FULL as an explicit opt-in. The VM runs behind QEMU's SLIRP NAT with restrict=on and guestfwd, so host services are reachable only through a forward the caller declares, and host directories are shared explicitly over 9p or CIFS. The boundary is the hardware virtual machine; there is no in-guest policy engine, no egress allowlist by host and no managed control plane.",
+      operatingSystems: [
+        "Host: macOS on Apple silicon, Windows and Linux, with KVM, HVF or WHPX acceleration or TCG as a fallback",
+        "Guest: Alpine 3.23, Ubuntu 24.04 and any Docker/OCI image, including distroless and scratch",
+      ],
+    },
+    overview:
+      "Quicksand is Microsoft's answer to the awkward part of running agent code locally: a container is not a security boundary, and asking every developer to install a hypervisor and a Docker daemon is not a distribution strategy. The package installs from PyPI with QEMU and a shared guest kernel bundled, so a plain async Python call boots a Linux VM with no root privileges and no Docker daemon, and the image can be any OCI reference, including a distroless or scratch image that has no shell at all. The API is deliberately small: execute with streaming stdin and stdout, files in and out through explicit mounts, NONE, MOUNTS_ONLY or FULL networking, port forwards in both directions, multiple Linux users inside one VM, save to a directory, and checkpoint and revert of memory and disk. Six prebuilt environments cover the common shapes, from an 8 MB Alpine wheel to a desktop image with Xfce and Chromium and a computer-use image with Xvfb, noVNC and Playwright. The reported numbers are plausible rather than dramatic: about 0.37 s to boot Alpine and 0.88 s for Ubuntu on an M3 Max, about 1.8 s cold for an OCI image, and 1-2 s to checkpoint or revert. The boundaries are the ones a local tool has: the VM runs on QEMU rather than Firecracker, TCG without hardware acceleration is 10-50x slower, there is no hosted control plane, no egress allowlist by host and no MCP server. It is MIT, created in April 2026, actively released through v0.14.0 in December, and already used as a backend by Prime Radiant's external-sandbox, which is a better signal than a star count.",
+    keyFeatures: [
+      "Hardware-isolated Linux VM per sandbox with bundled QEMU",
+      "No Docker daemon and no root privileges required",
+      "Boots any Docker or OCI image, including distroless and scratch",
+      "Async Python API with streaming stdin and stdout",
+      "NONE, MOUNTS_ONLY and FULL network modes",
+      "Bidirectional port forwards and hot host mounts over 9p or CIFS",
+      "Checkpoint and revert of memory and disk in about 1-2 seconds",
+      "Save and load disk images, even on another machine",
+      "Multiple Linux users inside one VM",
+      "Desktop packages with Xfce, screenshot, keyboard and mouse control",
+      "Alpine boot in 0.37 s and Ubuntu in 0.88 s on Apple silicon",
+      "MIT licensed, prebuilt agent and computer-use images on GHCR",
+    ],
+    sampleCode: {
+      language: "python",
+      filename: "quicksand_agent.py",
+      code: `import asyncio
+from quicksand import Sandbox, NetworkMode
+
+async def main():
+    async with Sandbox(
+        image="python:3.12-slim",
+        memory="2G",
+        cpus=2,
+        network_mode=NetworkMode.MOUNTS_ONLY,
+    ) as sb:
+        result = await sb.execute("python3 -c 'print(42)'")
+        print(result.stdout, result.exit_code)
+        await sb.checkpoint("before-experiment")
+        await sb.execute("apt-get install -y ripgrep")
+        await sb.revert("before-experiment")
+
+asyncio.run(main())`,
+    },
+    openSource: true,
+    featured: false,
+    rating: 4,
+    status: "active",
+    alternatives: ["microsandbox", "gvx", "gondolin", "shuru"],
+    relatedGuideIds: [
+      "ai-agent-sandbox-guide",
+      "firecracker-vs-docker-vs-gvisor",
+      "sandbox-escapes-guide",
+      "self-hosted-vs-cloud",
+    ],
+    createdAt: "2026-04-14",
+    updatedAt: "2026-12-07",
+  },
 ];
