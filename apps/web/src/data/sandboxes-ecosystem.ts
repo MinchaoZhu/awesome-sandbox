@@ -22665,4 +22665,255 @@ asyncio.run(main())`,
     createdAt: "2026-04-14",
     updatedAt: "2026-12-07",
   },
+  {
+    id: "orble",
+    slug: "orble",
+    name: "Orble",
+    description:
+      "Hosted Linux VMs for AI agents that suspend with guest memory and running processes intact, fork into up to ten copies and resume in milliseconds, billed per second with $0 while suspended.",
+    logo: "OR",
+    logoBg: "#0B1220",
+    logoTextColor: "#FDE68A",
+    website: "https://orble.tech/",
+    documentation: "https://orble.tech/docs",
+    productType: "commercial_saas",
+    categories: ["AI Agent Sandbox", "Cloud Computer", "Desktop Sandbox"],
+    runtime: {
+      firecracker: null,
+      docker: true,
+      gvisor: null,
+      other: [
+        "One Linux virtual machine per box, with root, its own hostname and SSH access; the guest reports Linux 6.1.188 or newer",
+        "Templates boot Debian 13 with Python, Node.js and Docker; Docker, Claude Code, Codex and Pi are preinstalled",
+        "Docker and Compose run inside the box, and a graphical desktop with Google Chrome is available over VNC",
+        "Suspend stores guest memory and process state; fork copies disk contents, memory and running processes into up to ten children",
+        "Snapshots keep disk, memory and processes and can also be built from a Dockerfile based on orble.tech/base",
+      ],
+    },
+    deployment: {
+      cloud: true,
+      selfHosted: false,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: true,
+      snapshot: true,
+      fork: true,
+      gpu: false,
+      desktop: true,
+      mobile: false,
+      browser: true,
+      egressControl: true,
+      autoSleep: true,
+      api: true,
+      sdk: true,
+      cli: true,
+      mcp: true,
+      webhook: null,
+    },
+    lifecycle: {
+      idleBilling: "idle_free",
+      pauseRetains: "memory",
+      resumeTime:
+        "The home page shows a box ready in 0.16 s and says suspended boxes resume in milliseconds; the docs describe resume as restoring saved guest memory and process state",
+      sessionLimit:
+        "Until deleted; idle boxes suspend automatically and keep counting toward the account's saved-box limit, while a box whose own software powers it off can be started again from disk and is billed for storage only",
+    },
+    sdkLanguages: ["Python", "TypeScript"],
+    pricing: {
+      model: ["Free Tier", "Pay as you go", "Subscription", "Enterprise"],
+      freeTier: true,
+      pricingUrl: "https://orble.tech/pricing",
+      verifiedAt: "2026-12-07",
+      costSummary:
+        "Compute is billed per second: micro (1 vCPU, 2 GiB) $0.0075 an hour, S (2 vCPU, 4 GiB) $0.015, M (4 vCPU, 8 GiB) $0.03 and L (8 vCPU, 16 GiB) $0.06, each with a 64 GiB writable disk. A suspended box costs $0 and storage is $0.05 per GiB-month. GitHub Actions runners are orble-1 $0.05 an hour, orble-2 $0.12, orble-4 $0.24 and orble-8 $0.48, or $0.04 per vCPU-hour and $0.005 per GiB-hour. Pro is $20 a month or $200 a year with $5 of monthly credit, egress rules, secrets, box networks and higher limits; Enterprise is sales-led. Before the first top-up an account keeps 3 saved boxes and runs 8 vCPUs at a time, 10 saved boxes and 16 vCPUs after a top-up, and 20 saved boxes and 128 vCPUs on Pro, with 10 snapshots by default. Pro-only features are gated, so the entry-level price does not include egress filtering or the secrets proxy.",
+      billingUnit: "per second of running box time plus storage",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "0.16 s to ready on the home page demo; resume from suspend restores saved memory and process state, with the timing described only as milliseconds",
+      maxVcpu: "1, 2, 4 or 8 vCPU for boxes; custom sizes beyond L on Enterprise",
+      maxRam: "2, 4, 8 or 16 GiB for boxes; custom sizes beyond L on Enterprise",
+      storageLimit:
+        "64 GiB writable disk per box; measured account storage of 32 GiB before the first top-up, 128 GiB after it and 256 GiB on Pro, excluding the shared OS image",
+      networkIsolation:
+        "Each box is a separate Linux VM with its own disk and memory. Ingress is explicit: a port is exposed at a dedicated HTTPS address with account authentication, a public link or a token, and boxes can join a private network reachable by box hostname. Outbound filtering, the secrets proxy and exit-node routing through a machine running the CLI are Pro features; without them the box reaches the open internet.",
+      operatingSystems: [
+        "Guest: Debian 13 templates with Python, Node.js and Docker, plus a Linux desktop and Google Chrome",
+        "Hypervisor: not named in the public documentation",
+        "Host: Orble's cloud, offered as an alpha service",
+      ],
+    },
+    overview:
+      "Orble sells the part of a sandbox that usually gets lost: the running process. A box is a Linux VM with root, SSH, Docker, a browser and a VNC desktop, and suspending it writes guest memory and process state to disk so that resume continues the same programs rather than booting a fresh image. A fork copies that state into as many as ten children, which makes it practical to branch an agent run at a decision point, and a snapshot can be built from a Dockerfile so a configured environment becomes a template. The interfaces are unusually broad for an alpha: a signed CLI, Python and TypeScript SDKs, an MCP server at orble.tech/mcp, and endpoints that accept E2B and Daytona SDK calls, with the docs listing exactly which methods those compatibility layers support and which do not. The published limits matter as much as the features. Pro gates egress rules, the credential proxy, box networks and exit-node routing, so on the entry tier a box has ordinary outbound access; account capacity starts at 3 saved boxes and 8 vCPUs before any top-up; and the service badges itself alpha. The pricing is per second with $0 while suspended and $0.05 per GiB-month for storage, which is the same shape as the rest of the managed market but among the cheapest per vCPU-hour, at $0.00375 per vCPU-hour on the micro size. Treat the 0.16 s ready figure as the vendor's own demo rather than an independent benchmark.",
+    keyFeatures: [
+      "Suspend with guest memory and running processes preserved",
+      "Fork a running box into up to 10 copies with memory and processes",
+      "Snapshots of disk, memory and processes, or built from a Dockerfile",
+      "$0 compute while suspended; storage $0.05 per GiB-month",
+      "Per-second billing from $0.0075 an hour for 1 vCPU and 2 GiB",
+      "Root, SSH, Docker, Chrome and a VNC desktop in every box",
+      "CLI, Python and TypeScript SDKs, and an MCP server",
+      "E2B and Daytona SDK compatibility endpoints",
+      "Preinstalled Claude Code, Codex and Pi",
+      "Pro adds egress rules, a secrets proxy, box networks and exit nodes",
+      "Alpha service, with account capacity gated until the first top-up",
+    ],
+    sampleCode: {
+      language: "python",
+      filename: "orble_fork.py",
+      code: `import orble
+
+box = orble.create(size="s")
+box.exec("pip install -r requirements.txt")
+print(box.read("/workspace/report.md"))
+
+# Pause the running programs, then branch the run three ways
+box.suspend()
+branch_a, branch_b, branch_c = box.fork(3)
+for branch in (branch_a, branch_b, branch_c):
+    branch.exec("python3 eval.py")
+
+print(box.port(3000))  # private HTTPS URL for port 3000
+box.delete()`,
+    },
+    openSource: false,
+    featured: false,
+    rating: 3.9,
+    status: "beta",
+    alternatives: ["daytona", "e2b", "blaxel"],
+    relatedGuideIds: [
+      "ai-agent-sandbox-guide",
+      "idle-bill-guide",
+      "e2b-vs-daytona",
+      "desktop-environments-guide",
+    ],
+    createdAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+  },
+  {
+    id: "nanite",
+    slug: "nanite",
+    name: "Nanite",
+    description:
+      "Linux sandbox runtime for AI agents that gives each agent a Debian 13 arm64 machine over a plain HTTP API, sleeps it 30 seconds after the last request and bills only CPU time, memory in use, storage and egress from prepaid credits.",
+    logo: "NA",
+    logoBg: "#0B1220",
+    logoTextColor: "#A5B4FC",
+    website: "https://nanite.run/",
+    documentation: "https://nanite.run/docs",
+    productType: "commercial_saas",
+    categories: ["AI Agent Sandbox", "Code Execution", "Cloud Computer"],
+    runtime: {
+      firecracker: null,
+      docker: null,
+      gvisor: null,
+      other: [
+        "One full Linux machine per sandbox: Debian 13 on arm64, running as root, with 4 vCPU, 8 GiB of memory and a 20 GiB disk by default",
+        "The sandbox runtime is shuru, the SuperHQ open-source runtime that Nanite says it is built on; the isolation technology is not named",
+        "A sandbox stays running while it is used, turns warm after 30 seconds without a request, a command, CPU work or network use, and may later go cold",
+        "Any exec, filesystem, checkpoint, proxy or schedule request wakes a warm or cold sandbox; a held sandbox stays stopped",
+        "Commands run over HTTP or a WebSocket, with detachable sessions that keep running when the connection drops",
+      ],
+    },
+    deployment: {
+      cloud: true,
+      selfHosted: false,
+      byoc: false,
+    },
+    capabilities: {
+      persistent: true,
+      snapshot: true,
+      fork: false,
+      gpu: false,
+      desktop: false,
+      mobile: false,
+      browser: null,
+      egressControl: null,
+      autoSleep: true,
+      api: true,
+      sdk: null,
+      cli: null,
+      mcp: false,
+      webhook: null,
+    },
+    lifecycle: {
+      idleBilling: "usage_metered",
+      pauseRetains: "disk",
+      resumeTime:
+        "The vendor says a sandbox is ready in under a second; a warm or cold sandbox wakes on the next request rather than on an explicit resume call",
+      sessionLimit:
+        "Until deleted. A sandbox stops after 30 idle seconds and keeps its disk, checkpoints and schedules; a workspace may keep 100 sandboxes and run 25 at once",
+    },
+    builtOn: ["shuru"],
+    pricing: {
+      model: ["Pay as you go"],
+      freeTier: false,
+      pricingUrl: "https://nanite.run/docs/billing.md",
+      verifiedAt: "2026-12-07",
+      costSummary:
+        "Prepaid credits, one credit to the US dollar, with no seats, plans or minimums. CPU is $0.072 per vCPU-hour of CPU time actually used, so an idle core costs nothing; memory is $0.0432 per GiB-hour while the sandbox runs, at $0.000012 per GiB-second; storage is $0.15 per GiB-month for the disk and its checkpoints, counting only written blocks; and outbound network is $0.15 per GiB. CPU and memory stop billing when a sandbox turns warm or cold, which cost only storage. A workspace needs at least 0.01 credits to start or wake a sandbox, and below that running sandboxes are stopped with their disks kept. The worked example in the docs puts a sandbox working two hours a day at half a vCPU and 1 GiB, with 2 GiB stored and 1 GiB sent out, at $5.20 for the month.",
+      billingUnit:
+        "per second of CPU time, memory in use, storage and egress, from prepaid credits",
+      transparency: "official_verified",
+    },
+    techSpecs: {
+      bootTime:
+        "Under a second according to the vendor; a warm or cold sandbox wakes on the next request",
+      maxVcpu: "4 vCPU for new sandboxes",
+      maxRam: "8 GiB for new sandboxes",
+      storageLimit:
+        "20 GiB disk per sandbox, with disk checkpoints; only written blocks are billed",
+      networkIsolation:
+        "The sandbox has its own machine and its own root, and the network is public internet only: mail ports 25, 465, 587 and 2525 are refused and private addresses are not reachable, with 100 Mbit/s outbound per sandbox. Secrets never enter the sandbox as values: it holds a stand-in that is swapped for the real credential on requests to the hosts listed for that secret, and an authorization-header mode is available when the API expects the key in a header. Preview URLs on nanite.page can require workspace sign-in or be public.",
+      operatingSystems: [
+        "Debian 13 on arm64, running as root, with curl, git and jq preinstalled",
+        "Host: SuperHQ's cloud, managed through the console at app.superhq.ai and SuperHQ API keys",
+      ],
+    },
+    overview:
+      "Nanite is the smallest credible API in this batch: one endpoint tree under https://api.nanite.run/v1/sandboxes, a bearer key, and JSON. Create a sandbox, exec a command, read and write files, checkpoint the disk, set environment variables and secrets, reach a port over a proxy WebSocket, and give the sandbox a preview URL on nanite.page. The machine is not a container: each sandbox is Debian 13 on arm64 running as root with 4 vCPU, 8 GiB and a 20 GiB disk, and it keeps its disk across sleeps. The lifecycle is the distinctive part. A sandbox runs while something uses it, turns warm after 30 idle seconds, may later go cold, and wakes on the next request, so a long-running agent that thinks for a minute does not pay for that minute. Billing follows the same model: CPU by CPU time used rather than allocated, memory by memory in use while running, storage by written blocks, and egress by the byte, all from prepaid credits with no plan. Secrets are handled better than most: the sandbox sees a stand-in and a proxy swaps in the real key only for the hosts the secret lists. The gaps are real. There is no SDK or CLI in the documentation, only HTTP and WebSocket; there is no fork and no desktop; the default 4 vCPU and 8 GiB cannot be resized; a workspace is capped at 25 running and 100 kept sandboxes; and there is no public rate card page, only the billing document. Nanite uses SuperHQ API keys and the SuperHQ console, and it states that it is built on shuru, the open-source runtime already listed in this catalog.",
+    keyFeatures: [
+      "One Debian 13 arm64 machine per agent, driven over HTTP",
+      "Ready in under a second according to the vendor",
+      "Sleeps 30 seconds after the last request and wakes on demand",
+      "CPU billed by CPU time used, not by allocated core",
+      "Memory billed only while running; warm and cold cost storage only",
+      "Disk checkpoints with rollback",
+      "Secrets the sandbox can use but never read",
+      "Detachable exec sessions over HTTP or WebSocket",
+      "Preview URLs on nanite.page, public or workspace-only",
+      "Cron schedules that wake the sandbox",
+      "No SDK, CLI or fork; 4 vCPU and 8 GiB fixed per sandbox",
+      "Built on shuru, SuperHQ's open-source runtime",
+    ],
+    sampleCode: {
+      language: "bash",
+      filename: "nanite-quickstart.sh",
+      code: `export API=https://api.nanite.run/v1/sandboxes
+export AUTH="Authorization: Bearer $NANITE_KEY"
+
+curl -s -X POST "$API" -H "$AUTH" -d '{"name": "agent-1"}'
+curl -s -X POST "$API/agent-1/exec?cmd=uname&cmd=-m" -H "$AUTH"
+curl -s -X PUT "$API/agent-1/fs/write?path=/root/app/main.py&mkdir=true" \\
+  -H "$AUTH" --data-binary @main.py
+
+# Save the disk before a risky step, then roll back
+curl -s -X POST "$API/agent-1/checkpoint" -H "$AUTH" \\
+  -d '{"comment": "deps installed"}'`,
+    },
+    openSource: false,
+    featured: false,
+    rating: 3.8,
+    status: "active",
+    alternatives: ["e2b", "daytona", "blaxel"],
+    relatedGuideIds: [
+      "ai-agent-sandbox-guide",
+      "idle-bill-guide",
+      "egress-and-credential-isolation",
+    ],
+    createdAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+  },
 ];
